@@ -186,11 +186,25 @@ jobs:
     uses: hrzlgnm/actions/.github/workflows/actionlint-reusable.yml@0d30078875c008b02cb2575ce5af3bd222ef2ee3 # v2.15.0
 
   clippy:
-    name: "🔍 Clippy"
+    name: "🔍 Clippy (${{ matrix.symbol }})"
     needs: [changes, actionlint]
     if: needs.changes.outputs.rust == 'true'
     runs-on: ubuntu-26.04
-    container: ghcr.io/hrzlgnm/zux-ubuntu-builder:v1@sha256:1eb3216d1c0d77890ba7f8b8e30f4ca7a5ac4ef0f685bf8abfc2aedc5c25dcf2
+    container: ghcr.io/hrzlgnm/zux-ubuntu-builder:v1@sha256:d0a6721cf9085ba2ed204827c26aeaf322644a1e19ae97c1315d567f3d56f1d6
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - symbol: "🐧"
+            targets: ""
+          # Type-check macOS cfg code on Linux: nothing links, so no
+          # Apple SDK is needed.
+          - symbol: "🍏"
+            targets: "aarch64-apple-darwin,x86_64-apple-darwin"
+          # Type-check Windows cfg code on Linux: nothing links, so no
+          # MSVC toolchain is needed.
+          - symbol: "🪟"
+            targets: "x86_64-pc-windows-msvc"
     env:
       RUSTFLAGS: "-D warnings"
     steps:
@@ -205,6 +219,7 @@ jobs:
         uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
         with:
           components: clippy
+          targets: ${{ matrix.targets }}
       - name: 📦 Cache Rust builds
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
@@ -212,8 +227,17 @@ jobs:
           shared-key: "stable-ubuntu-24.04"
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: 🔍 Check
-        run: cargo clippy -- -D warnings
+        env:
+          TARGETS: ${{ matrix.targets }}
         working-directory: src-tauri
+        run: |
+          target_args=()
+          IFS=',' read -ra targets <<<"$TARGETS"
+          for t in "${targets[@]}"; do
+            [[ -z "$t" ]] && continue
+            target_args+=(--target "$t")
+          done
+          cargo clippy "${target_args[@]}" -- -D warnings
 
   fmt:
     name: "🎨 Format"
