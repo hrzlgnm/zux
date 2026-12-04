@@ -26,8 +26,10 @@ depends=('cairo' 'desktop-file-utils' 'gdk-pixbuf2' 'glib2' 'gtk3' 'hicolor-icon
 conflicts=('zux-bin')
 makedepends=('cargo' 'cargo-auditable' 'git' 'file' 'nodejs' 'pnpm' 'base-devel' 'rust' 'librsvg' 'patchelf')
 options=('!strip' '!emptydirs')
-source=("\$pkgname-v\$pkgver.tar.gz::https://github.com/hrzlgnm/\$pkgname/archive/refs/tags/v\$pkgver.tar.gz")
-sha256sums=('$sha256sum')
+source=("\$pkgname-v\$pkgver.tar.gz::https://github.com/hrzlgnm/\$pkgname/archive/refs/tags/v\$pkgver.tar.gz"
+        "\$pkgname-v\$pkgver.tar.gz.asc::https://github.com/hrzlgnm/\$pkgname/releases/download/v\$pkgver/\$pkgname-v\$pkgver.tar.gz.asc")
+sha256sums=('$sha256sum' 'SKIP')
+validpgpkeys=('030E86C19549819CB9BA36B8A97DB931AA7EFF13')
 _builddir="\$pkgname-\$pkgver"
 prepare() {
     cd "\$srcdir/\$_builddir" || exit 1
