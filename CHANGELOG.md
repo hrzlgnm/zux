@@ -5,6 +5,27 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.25.0](https://github.com/hrzlgnm/zux/compare/v1.24.1...v1.25.0) (2026-12-04)
+
+
+### Features
+
+* sign AUR packages and release artifacts with project GPG key ([#726](https://github.com/hrzlgnm/zux/issues/726)) ([9c7e4b4](https://github.com/hrzlgnm/zux/commit/9c7e4b45f29ab023a3d3e6b05b60bef30fa3d791))
+
+
+### Dependencies
+
+* lock file maintenance ([#729](https://github.com/hrzlgnm/zux/issues/729)) ([406cbcc](https://github.com/hrzlgnm/zux/commit/406cbcc9bb36b18f0012d67812c3bee01ebe0ee8))
+* update dependency @playwright/test to v1.65.2 ([#727](https://github.com/hrzlgnm/zux/issues/727)) ([2b7dfb0](https://github.com/hrzlgnm/zux/commit/2b7dfb055d34f1d2e33951a97ab90f3011b65b6f))
+* update dependency globals to v17.15.0 ([#725](https://github.com/hrzlgnm/zux/issues/725)) ([5a58e0c](https://github.com/hrzlgnm/zux/commit/5a58e0c3075e9abaf1df6d18974006749c80b769))
+* update dependency svelte-check to v4.7.9 ([#720](https://github.com/hrzlgnm/zux/issues/720)) ([1a1cd9c](https://github.com/hrzlgnm/zux/commit/1a1cd9c10c1b4547e5541de90698abc8ea12f887))
+* update hrzlgnm/actions action to v2.16.0 ([#728](https://github.com/hrzlgnm/zux/issues/728)) ([4687c85](https://github.com/hrzlgnm/zux/commit/4687c859e2fe92b5d53c8f10d4a454cfc6eb5c9c))
+
+
+### Miscellaneous Chores
+
+* gate webkit2gtk-nvidia-quirk to linux and deny unused_dependencies ([#723](https://github.com/hrzlgnm/zux/issues/723)) ([5846fd1](https://github.com/hrzlgnm/zux/commit/5846fd1d806f9111b38b178466ba8fbf467d8d93))
+
 ## [1.24.1](https://github.com/hrzlgnm/zux/compare/v1.24.0...v1.24.1) (2026-12-03)
 
 
