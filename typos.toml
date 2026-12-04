@@ -11,3 +11,5 @@ extend-ignore-re = ["\\[[0-9a-f]{7}\\]", "docker digest to [0-9a-f]+"]
 [default.extend-words]
 # alls-green is a GitHub Actions status check for branch protection
 alls = "alls"
+# GnuPG --with-colons fingerprint field
+fpr = "fpr"
