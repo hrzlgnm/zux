@@ -2,7 +2,7 @@
   "name": "zux",
   "version": "1.25.0",
   "description": "",
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.26.0",
   "engines": {
     "node": ">=22.17"
   },
