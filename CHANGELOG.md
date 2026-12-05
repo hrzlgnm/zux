@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.25.1](https://github.com/hrzlgnm/zux/compare/v1.25.0...v1.25.1) (2026-12-05)
+
+
+### Dependencies
+
+* update dependency vite to v8.4.1 ([#734](https://github.com/hrzlgnm/zux/issues/734)) ([4693c3c](https://github.com/hrzlgnm/zux/commit/4693c3c8abe448bcde815686d180c52670c9f6a2))
+* update pnpm to v12.26.0 ([#733](https://github.com/hrzlgnm/zux/issues/733)) ([dbb9b9e](https://github.com/hrzlgnm/zux/commit/dbb9b9e66b6e8c856e25eecd815daa92b9956a09))
+
+
+### Code Refactoring
+
+* remove the temporary signature-availability probe ([#731](https://github.com/hrzlgnm/zux/issues/731)) ([625a0b9](https://github.com/hrzlgnm/zux/commit/625a0b99a49f115e6bdf6487f603279c92763dd9))
+
 ## [1.25.0](https://github.com/hrzlgnm/zux/compare/v1.24.1...v1.25.0) (2026-12-04)
 
 
