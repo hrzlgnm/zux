@@ -751,7 +751,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d045de693cb712d0b22c6a64be5b953f67b3ce00ab5ad3dd5d8b441886ab8e1a"
 dependencies = [
  "quote",
- "syn 2.0.119",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -4364,9 +4364,9 @@ dependencies = [
 
 [[package]]
 name = "tauri-plugin-mdns"
-version = "0.5.1"
+version = "0.5.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "88c22e11b14c0146885ccf271c7c1bafa9a04b37bef26cd37deddea29b56adb9"
+checksum = "6a917029bff72723a4dee396c910d734bee7a3b864bd93bd50f283b524f04061"
 dependencies = [
  "ipconfig",
  "log",
