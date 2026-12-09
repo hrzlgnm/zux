@@ -5,6 +5,36 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.25.1](https://github.com/hrzlgnm/zux/compare/v1.25.0...v1.25.1) (2026-12-09)
+
+
+### Dependencies
+
+* lock file maintenance ([#751](https://github.com/hrzlgnm/zux/issues/751)) ([5c89b1b](https://github.com/hrzlgnm/zux/commit/5c89b1beaecb7fe5dacab6d551fd3bd9dfcadcb1))
+* update archlinux:base-devel docker digest to 4ae2382 ([#742](https://github.com/hrzlgnm/zux/issues/742)) ([d290d59](https://github.com/hrzlgnm/zux/commit/d290d5967ba0cb63a69165dc4bd1355462de6c2e))
+* update dependency @fontsource-variable/inter to v5.3.1 ([#748](https://github.com/hrzlgnm/zux/issues/748)) ([ff885d4](https://github.com/hrzlgnm/zux/commit/ff885d42e5f53e70676bda3bacbfbd6d5916210f))
+* update dependency @sveltejs/kit to v3.5.0 ([#743](https://github.com/hrzlgnm/zux/issues/743)) ([90fee87](https://github.com/hrzlgnm/zux/commit/90fee87d0835fe0c5301bd59ab3c5c46142cd39c))
+* update dependency @sveltejs/vite-plugin-svelte to v7.3.3 ([#736](https://github.com/hrzlgnm/zux/issues/736)) ([87464dc](https://github.com/hrzlgnm/zux/commit/87464dc4794d42c11a0e80fe2f3851b4bfd24940))
+* update dependency prettier to v3.10.2 ([#737](https://github.com/hrzlgnm/zux/issues/737)) ([a6d7c0d](https://github.com/hrzlgnm/zux/commit/a6d7c0dbfce1b84f41e155261ecfac223699e253))
+* update dependency svelte to v5.60.0 ([#735](https://github.com/hrzlgnm/zux/issues/735)) ([e22cf91](https://github.com/hrzlgnm/zux/commit/e22cf9146761b0d7104392ec0eb7c85be8c7b416))
+* update dependency svelte to v5.60.1 ([#738](https://github.com/hrzlgnm/zux/issues/738)) ([8022e0d](https://github.com/hrzlgnm/zux/commit/8022e0df5860309401c5d7463af84775c31dd28e))
+* update dependency svelte to v5.60.2 ([#740](https://github.com/hrzlgnm/zux/issues/740)) ([52d3a01](https://github.com/hrzlgnm/zux/commit/52d3a015c8c6420ac1adf0b411746c519d22df3e))
+* update dependency tauri-plugin-mdns-api to v0.5.2 ([#749](https://github.com/hrzlgnm/zux/issues/749)) ([55b4c9e](https://github.com/hrzlgnm/zux/commit/55b4c9e52a0f9d2a800c1dbe81587a28e91c9a69))
+* update dependency vite to v8.4.1 ([#734](https://github.com/hrzlgnm/zux/issues/734)) ([4693c3c](https://github.com/hrzlgnm/zux/commit/4693c3c8abe448bcde815686d180c52670c9f6a2))
+* update ghcr.io/hrzlgnm/zux-arch-aur-builder:v1 docker digest to 73ffa5c ([#744](https://github.com/hrzlgnm/zux/issues/744)) ([4d5f4b3](https://github.com/hrzlgnm/zux/commit/4d5f4b31218e4c8f83fde6b4e00056282b93cdb5))
+* update googleapis/release-please-action digest to 21a2b05 ([#745](https://github.com/hrzlgnm/zux/issues/745)) ([11dbb74](https://github.com/hrzlgnm/zux/commit/11dbb74575f5547ab76512971617ce2777a398bf))
+* update pnpm to v12.26.0 ([#733](https://github.com/hrzlgnm/zux/issues/733)) ([dbb9b9e](https://github.com/hrzlgnm/zux/commit/dbb9b9e66b6e8c856e25eecd815daa92b9956a09))
+* update pnpm to v12.27.0 ([#747](https://github.com/hrzlgnm/zux/issues/747)) ([13421a7](https://github.com/hrzlgnm/zux/commit/13421a71d44cbb859b95339e0495a22c0b8d864a))
+* update rust crate serde to v1.0.230 ([#746](https://github.com/hrzlgnm/zux/issues/746)) ([664f195](https://github.com/hrzlgnm/zux/commit/664f1951647920535ee521e4786b255ce5e0aa8c))
+* update rust crate serde_json to v1.0.156 ([#739](https://github.com/hrzlgnm/zux/issues/739)) ([79a163e](https://github.com/hrzlgnm/zux/commit/79a163e51af83d57bbef17a1ee1fecaa4f19b68f))
+* update rust crate serde_json to v1.0.157 ([#741](https://github.com/hrzlgnm/zux/issues/741)) ([3933f96](https://github.com/hrzlgnm/zux/commit/3933f96d5f8352838548d608dd83feaf8dcade4d))
+* update rust crate tauri-plugin-mdns to v0.5.2 ([#750](https://github.com/hrzlgnm/zux/issues/750)) ([c06bb8c](https://github.com/hrzlgnm/zux/commit/c06bb8cf5b1d6bda43d159a5ef9b559606a8a883))
+
+
+### Code Refactoring
+
+* remove the temporary signature-availability probe ([#731](https://github.com/hrzlgnm/zux/issues/731)) ([625a0b9](https://github.com/hrzlgnm/zux/commit/625a0b99a49f115e6bdf6487f603279c92763dd9))
+
 ## [1.25.0](https://github.com/hrzlgnm/zux/compare/v1.24.1...v1.25.0) (2026-12-04)
 
 
