@@ -5,6 +5,26 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.25.2](https://github.com/hrzlgnm/zux/compare/v1.25.1...v1.25.2) (2026-12-12)
+
+
+### Bug Fixes
+
+* name AUR signature sources .sig so makepkg verifies them ([#762](https://github.com/hrzlgnm/zux/issues/762)) ([30249a2](https://github.com/hrzlgnm/zux/commit/30249a206997caff333970b238e6cec004241edb))
+
+
+### Dependencies
+
+* lock file maintenance ([#763](https://github.com/hrzlgnm/zux/issues/763)) ([d0f4d65](https://github.com/hrzlgnm/zux/commit/d0f4d6576bf7c32daa67a7ad51029f9e522cc08e))
+* update dependency @sveltejs/kit to v3.5.1 ([#756](https://github.com/hrzlgnm/zux/issues/756)) ([86f0e13](https://github.com/hrzlgnm/zux/commit/86f0e13c4ddc722ea6b23664b2494089ebc26da7))
+* update dependency @sveltejs/kit to v3.5.2 ([#760](https://github.com/hrzlgnm/zux/issues/760)) ([9b03896](https://github.com/hrzlgnm/zux/commit/9b03896afad6b957a11cc1ae39046489c5bc5632))
+* update dependency eslint-config-prettier to v10.2.0 ([#759](https://github.com/hrzlgnm/zux/issues/759)) ([63bdde8](https://github.com/hrzlgnm/zux/commit/63bdde87c7652f2da99f5923309147212f29a664))
+* update dependency typescript-eslint to v8.75.0 ([#755](https://github.com/hrzlgnm/zux/issues/755)) ([9c7bedb](https://github.com/hrzlgnm/zux/commit/9c7bedbc7e68286dddf4007ab8189ade01514742))
+* update dependency vite to v8.4.2 ([#758](https://github.com/hrzlgnm/zux/issues/758)) ([930534d](https://github.com/hrzlgnm/zux/commit/930534d5aa6114bf6b84c6c982b311a3aa205ef1))
+* update dtolnay/rust-toolchain digest to e3de266 ([#752](https://github.com/hrzlgnm/zux/issues/752)) ([9c2ce31](https://github.com/hrzlgnm/zux/commit/9c2ce3158c38d926e20e566e74ec72493e96a51f))
+* update googleapis/release-please-action digest to 668c1de ([#753](https://github.com/hrzlgnm/zux/issues/753)) ([94b242d](https://github.com/hrzlgnm/zux/commit/94b242dcaff6aa057294e4f0a66065f73db4e990))
+* update pnpm to v12.28.0 ([#757](https://github.com/hrzlgnm/zux/issues/757)) ([3993b2a](https://github.com/hrzlgnm/zux/commit/3993b2a92d5fca977ff6f6f644dd4d69bce5ad13))
+
 ## [1.25.1](https://github.com/hrzlgnm/zux/compare/v1.25.0...v1.25.1) (2026-12-09)
 
 
