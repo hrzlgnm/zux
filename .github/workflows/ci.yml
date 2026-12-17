@@ -193,7 +193,7 @@ jobs:
     needs: [changes, actionlint]
     if: needs.changes.outputs.rust == 'true'
     runs-on: ubuntu-26.04
-    container: ghcr.io/hrzlgnm/zux-ubuntu-builder:v1@sha256:1f3ae2e37417c6a6b6459294977c524d7f67220716f944a4ed592e1212767f97
+    container: ghcr.io/hrzlgnm/zux-ubuntu-builder:v1@sha256:3606072abc38e5ebb6cc6dedb24d4742d70ba79d2969b00a0458431288622090
     env:
       RUSTFLAGS: "-D warnings"
     steps:
