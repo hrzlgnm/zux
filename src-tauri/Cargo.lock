@@ -5873,7 +5873,7 @@ checksum = "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
 
 [[package]]
 name = "zux"
-version = "1.25.2"
+version = "1.25.3"
 dependencies = [
  "clap",
  "log",
