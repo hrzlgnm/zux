@@ -5,6 +5,43 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.25.3](https://github.com/hrzlgnm/zux/compare/v1.25.2...v1.25.3) (2026-12-19)
+
+
+### Dependencies
+
+* lock file maintenance ([#769](https://github.com/hrzlgnm/zux/issues/769)) ([af8f216](https://github.com/hrzlgnm/zux/commit/af8f216dd01f74c7cf942d8b3f6439d8e126b76e))
+* update archlinux:base-devel docker digest to 77c2501 ([#776](https://github.com/hrzlgnm/zux/issues/776)) ([977201a](https://github.com/hrzlgnm/zux/commit/977201a2e9932d8be700228da63651056ffef87c))
+* update dependency @playwright/test to v1.66.0 ([#768](https://github.com/hrzlgnm/zux/issues/768)) ([89aeae7](https://github.com/hrzlgnm/zux/commit/89aeae7f96ccf438f873aa7b5d2a43777adab246))
+* update dependency @sveltejs/kit to v3.5.3 ([#784](https://github.com/hrzlgnm/zux/issues/784)) ([356b2bb](https://github.com/hrzlgnm/zux/commit/356b2bb7e97641e3a4e8a8e6c236dce1b3533e96))
+* update dependency @sveltejs/load-config to v0.2.4 ([#771](https://github.com/hrzlgnm/zux/issues/771)) ([bede213](https://github.com/hrzlgnm/zux/commit/bede213d41cb15052c201c4ead8df5a79c4061c7))
+* update dependency @types/node to v26.6.12 ([#767](https://github.com/hrzlgnm/zux/issues/767)) ([a6e9df7](https://github.com/hrzlgnm/zux/commit/a6e9df7a08dcd6175fb57a15c9702b8741500c5b))
+* update dependency eslint to v10.17.0 ([#773](https://github.com/hrzlgnm/zux/issues/773)) ([1c0e480](https://github.com/hrzlgnm/zux/commit/1c0e4801eab4b389db237eaf49aef4d8648f16ce))
+* update dependency prettier to v3.10.3 ([#782](https://github.com/hrzlgnm/zux/issues/782)) ([4662721](https://github.com/hrzlgnm/zux/commit/4662721d91e27824c262ff4092885939b857bf66))
+* update dependency svelte to v5.61.0 ([#778](https://github.com/hrzlgnm/zux/issues/778)) ([73c928b](https://github.com/hrzlgnm/zux/commit/73c928b431b9cf6a9e8753b1fa442902b5ec5476))
+* update dependency svelte to v5.61.1 ([#787](https://github.com/hrzlgnm/zux/issues/787)) ([0d7c12a](https://github.com/hrzlgnm/zux/commit/0d7c12ab048d3e04b4391b76ab002bcd6df5aec8))
+* update dependency svelte-check to v4.8.0 ([#774](https://github.com/hrzlgnm/zux/issues/774)) ([9d98a2d](https://github.com/hrzlgnm/zux/commit/9d98a2dba262ba949e1dd496b1451e7cb8af6787))
+* update dependency svelte-check to v4.8.1 ([#788](https://github.com/hrzlgnm/zux/issues/788)) ([cc0c00c](https://github.com/hrzlgnm/zux/commit/cc0c00c39110b53ef2061a63e125f6c57dae67d4))
+* update dependency typescript-eslint to v8.76.0 ([#791](https://github.com/hrzlgnm/zux/issues/791)) ([cdc6b55](https://github.com/hrzlgnm/zux/commit/cdc6b55009aab543e7c606dd12739947db45b4a3))
+* update dependency vite to v8.4.3 ([#786](https://github.com/hrzlgnm/zux/issues/786)) ([3f355b1](https://github.com/hrzlgnm/zux/commit/3f355b175aefedfa3f9f88ba8539648daaa8912e))
+* update dependency vite to v8.4.4 ([#790](https://github.com/hrzlgnm/zux/issues/790)) ([ca6334d](https://github.com/hrzlgnm/zux/commit/ca6334d8ed8edb7f8799c37b841b4aec156ad40a))
+* update ghcr.io/hrzlgnm/zux-arch-aur-builder:v1 docker digest to 978f6fe ([#777](https://github.com/hrzlgnm/zux/issues/777)) ([d5bc094](https://github.com/hrzlgnm/zux/commit/d5bc094936f00ecc7e27589aa71590748b7d9897))
+* update ghcr.io/hrzlgnm/zux-ubuntu-builder:v1 docker digest to 1f3ae2e ([#780](https://github.com/hrzlgnm/zux/issues/780)) ([bcbf3e9](https://github.com/hrzlgnm/zux/commit/bcbf3e9b50bd109da18c6d7e08dad44759babf4e))
+* update ghcr.io/hrzlgnm/zux-ubuntu-builder:v1 docker digest to 3606072 ([#783](https://github.com/hrzlgnm/zux/issues/783)) ([f524ec2](https://github.com/hrzlgnm/zux/commit/f524ec297deb5d562953b11211cf7fd996e75a6a))
+* update googleapis/release-please-action digest to 27f1e90 ([#789](https://github.com/hrzlgnm/zux/issues/789)) ([9924765](https://github.com/hrzlgnm/zux/commit/99247651bacbe0e4f1795720e3a2fb171dc5354d))
+* update googleapis/release-please-action digest to 551209b ([#770](https://github.com/hrzlgnm/zux/issues/770)) ([a3da8da](https://github.com/hrzlgnm/zux/commit/a3da8dae03c5a70275480a32245ee183a9cf39d4))
+* update pnpm to v12.29.0 ([#765](https://github.com/hrzlgnm/zux/issues/765)) ([83cf64a](https://github.com/hrzlgnm/zux/commit/83cf64a963f812bb1b24e0f91e382ed8c9a0e623))
+* update tauri monorepo ([#764](https://github.com/hrzlgnm/zux/issues/764)) ([d032196](https://github.com/hrzlgnm/zux/commit/d0321964631047ea9596c3847214d4422aa97016))
+* update tauri-apps/tauri-action digest to 2bdb934 ([#785](https://github.com/hrzlgnm/zux/issues/785)) ([f3851fc](https://github.com/hrzlgnm/zux/commit/f3851fc948e52ed72b0473e22679cca48161a9d7))
+* update ubuntu:22.04 docker digest to a0b7167 ([#779](https://github.com/hrzlgnm/zux/issues/779)) ([fdc09d7](https://github.com/hrzlgnm/zux/commit/fdc09d7e7546194a584a20c07b1d9bf826fbf76b))
+* update ubuntu:22.04 docker digest to f8094bc ([#781](https://github.com/hrzlgnm/zux/issues/781)) ([c49af0d](https://github.com/hrzlgnm/zux/commit/c49af0d84c59525577fc7d885d63b28493660631))
+
+
+### Continuous Integration
+
+* add PR title check workflow ([#775](https://github.com/hrzlgnm/zux/issues/775)) ([75d43d0](https://github.com/hrzlgnm/zux/commit/75d43d0548fd36640e4a8d8dbbe7780ca8b37d38))
+* key the PR concurrency group on the base commit too ([#772](https://github.com/hrzlgnm/zux/issues/772)) ([143aaca](https://github.com/hrzlgnm/zux/commit/143aacadf51afe80cd73f11bf013cc2931bad65e))
+
 ## [1.25.2](https://github.com/hrzlgnm/zux/compare/v1.25.1...v1.25.2) (2026-12-12)
 
 
