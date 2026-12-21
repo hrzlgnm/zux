@@ -517,7 +517,10 @@ jobs:
           done
 
   alls-green:
-    if: always()
+    # Not `always()`: a run cancelled by a newer push must not leave a failed
+    # aggregate on the commit, which would block the PR beside the surviving
+    # run's green one. `!cancelled()` still runs on failed or skipped needs.
+    if: ${{ !cancelled() }}
     needs:
       [
         check-release,
