@@ -167,7 +167,10 @@ pub fn run() {
                 .force_disable_dmabuf(cli.disable_dmabuf_renderer)
                 .force_disable_nv_explicit_sync(cli.disable_nv_explicit_sync)
                 .verbose(cli.nvidia_workaround_verbose);
-            webkit2gtk_nvidia_quirk::apply_workaround_with_options(options);
+            webkit2gtk_nvidia_quirk::apply_workaround_with_options_and_webkit_version(
+                options,
+                tauri::webview_version().ok().as_deref(),
+            );
         }
     }
 
