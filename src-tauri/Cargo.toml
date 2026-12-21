@@ -3,7 +3,7 @@
 
 [package]
 name = "zux"
-version = "1.25.2"
+version = "1.25.3"
 description = "mDNS-SD Visualizer"
 authors = ["hrzlgnm"]
 edition = "2024"
