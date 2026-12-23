@@ -46,7 +46,7 @@ jobs:
       - lint-scripts
     runs-on: ubuntu-26.04
     container:
-      image: ghcr.io/hrzlgnm/zux-arch-aur-builder:v1@sha256:978f6fea55858669d2543375973f3b63d843ffb5ac429d0ba777e1397a576a63
+      image: ghcr.io/hrzlgnm/zux-arch-aur-builder:v1@sha256:8a5328a0ccf7363a1437f75c0e8119ec6371e5dcffe07f8e687d894e06ebcf5c
     strategy:
       fail-fast: false
       matrix:
