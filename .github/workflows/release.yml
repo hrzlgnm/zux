@@ -102,7 +102,7 @@ jobs:
         include:
           - os: ubuntu-22.04
             target: x86_64-unknown-linux-gnu
-            container_image: ghcr.io/hrzlgnm/zux-ubuntu-builder:v1@sha256:3606072abc38e5ebb6cc6dedb24d4742d70ba79d2969b00a0458431288622090
+            container_image: ghcr.io/hrzlgnm/tauri-builder-ubuntu:v1@sha256:cf3cc40a910e44ac0eb6217098a972525fb8b5b197992d19ae2f857d1d8e3af0
           - os: macos-latest
             target: universal-apple-darwin
             args: --target universal-apple-darwin
