@@ -56,7 +56,6 @@ jobs:
     if: needs.check-release.outputs.is_release != 'true'
     runs-on: ubuntu-26.04
     outputs:
-      branch: ${{ steps.branch.outputs.branch }}
       rust: ${{ steps.filter.outputs.rust }}
       aur: ${{ steps.filter.outputs.aur }}
       fmt: ${{ steps.filter.outputs.fmt }}
@@ -138,12 +137,6 @@ jobs:
             winget:
               - '.github/workflows/winget-reusable.yml'
               - '.github/actions/latest-release-info/action.yml'
-      - name: 🌿 Output branch name
-        id: branch
-        env:
-          HEAD_REF: ${{ github.head_ref || github.ref_name }}
-        run: |
-          echo "branch=$HEAD_REF" >> "$GITHUB_OUTPUT"
 
   aur:
     name: "🔨 AUR"
