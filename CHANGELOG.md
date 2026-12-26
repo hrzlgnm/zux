@@ -5,6 +5,32 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.25.4](https://github.com/hrzlgnm/zux/compare/v1.25.3...v1.25.4) (2026-12-26)
+
+
+### Dependencies
+
+* update archlinux:base-devel docker digest to 754e593 ([#800](https://github.com/hrzlgnm/zux/issues/800)) ([9e5b440](https://github.com/hrzlgnm/zux/commit/9e5b440b396afe85ae7c5ddceff4037d5a3df658))
+* update dependency @sveltejs/adapter-static to v4.0.2 ([#809](https://github.com/hrzlgnm/zux/issues/809)) ([f6214f1](https://github.com/hrzlgnm/zux/commit/f6214f19b2ece17125a04bea6eb4482d2206e160))
+* update dependency @sveltejs/kit to v3.6.0 ([#810](https://github.com/hrzlgnm/zux/issues/810)) ([bd49956](https://github.com/hrzlgnm/zux/commit/bd499566b1a152dceab38d2857aa5177b3ce018d))
+* update dependency @sveltejs/kit to v3.7.0 ([#814](https://github.com/hrzlgnm/zux/issues/814)) ([fbe4440](https://github.com/hrzlgnm/zux/commit/fbe44403a298c5e61cdf83bc0a0c3bfce0c88fcc))
+* update dependency @sveltejs/vite-plugin-svelte to v7.4.0 ([#811](https://github.com/hrzlgnm/zux/issues/811)) ([c32adf4](https://github.com/hrzlgnm/zux/commit/c32adf438afdd25bdae5b554ae5cc26c575a6985))
+* update dependency globals to v17.15.1 ([#807](https://github.com/hrzlgnm/zux/issues/807)) ([0d7c862](https://github.com/hrzlgnm/zux/commit/0d7c86249960da60f054bcf4c8b96907bc94e43e))
+* update dependency svelte to v5.62.0 ([#801](https://github.com/hrzlgnm/zux/issues/801)) ([178de48](https://github.com/hrzlgnm/zux/commit/178de485df58a1cb2f3f459220c676aa6eab0ee2))
+* update dependency svelte to v5.63.0 ([#804](https://github.com/hrzlgnm/zux/issues/804)) ([ec8d113](https://github.com/hrzlgnm/zux/commit/ec8d11332ed553e3ed6899edeed75b5e26e0f36a))
+* update dependency svelte-check to v4.8.2 ([#808](https://github.com/hrzlgnm/zux/issues/808)) ([3dfc591](https://github.com/hrzlgnm/zux/commit/3dfc591d7a0958f6d82f54369cf35702c9b6a527))
+* update dependency typescript-eslint to v8.77.0 ([#806](https://github.com/hrzlgnm/zux/issues/806)) ([8b29c9c](https://github.com/hrzlgnm/zux/commit/8b29c9c120a5ff815ac3442e25a1bbd457ea027e))
+* update dependency vis-network to v10.3.4 ([#813](https://github.com/hrzlgnm/zux/issues/813)) ([eca5058](https://github.com/hrzlgnm/zux/commit/eca5058750df36f1ed6a1cd6398277458e9dd771))
+* update dependency vis-network to v10.3.7 ([#816](https://github.com/hrzlgnm/zux/issues/816)) ([f4eb7a1](https://github.com/hrzlgnm/zux/commit/f4eb7a1cd00f55bd29e0276311faf70fbd2a1e4e))
+* update dependency vite to v8.4.5 ([#805](https://github.com/hrzlgnm/zux/issues/805)) ([210c908](https://github.com/hrzlgnm/zux/commit/210c908f609c7de3101a2fd159bc9fdbd0186c1c))
+* update ghcr.io/hrzlgnm/zux-arch-aur-builder:v1 docker digest to 8a5328a ([#803](https://github.com/hrzlgnm/zux/issues/803)) ([23a507b](https://github.com/hrzlgnm/zux/commit/23a507b2a1e56020fa572f414a49b6529f044615))
+* update hrzlgnm/actions action to v2.17.0 ([#815](https://github.com/hrzlgnm/zux/issues/815)) ([40c2f68](https://github.com/hrzlgnm/zux/commit/40c2f68902e65152830b0e151950a1c91197fbc1))
+
+
+### Continuous Integration
+
+* use shared Tauri builder images ([#812](https://github.com/hrzlgnm/zux/issues/812)) ([e958011](https://github.com/hrzlgnm/zux/commit/e958011267ab5df0837c8bcc806d6cdef03ff63b))
+
 ## [1.25.3](https://github.com/hrzlgnm/zux/compare/v1.25.2...v1.25.3) (2026-12-21)
 
 
