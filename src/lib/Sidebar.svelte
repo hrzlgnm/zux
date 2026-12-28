@@ -213,7 +213,7 @@
   const daemonShutDown = $derived($daemonStatus?.status === 'shutdown')
 </script>
 
-<aside id="app-sidebar" class="sidebar" class:open aria-label="Filters and settings">
+<aside id="app-sidebar" class={['sidebar', { open }]} aria-label="Filters and settings">
   <div class="drawer-header-row">
     <h2 class="title">zux <span class="version">v{pkg.version}</span></h2>
     <button class="drawer-close" type="button" aria-label="Close menu" onclick={onClose}>
@@ -255,7 +255,7 @@
               id={`theme-option-${i}`}
               role="option"
               aria-selected={option.value === $currentTheme}
-              class:active={i === themeActiveIndex}
+              class={{ active: i === themeActiveIndex }}
             >
               <button
                 type="button"
@@ -343,7 +343,7 @@
                     id={`solver-option-${i}`}
                     role="option"
                     aria-selected={option.value === $physicsConfig.solver}
-                    class:active={i === solverActiveIndex}
+                    class={{ active: i === solverActiveIndex }}
                   >
                     <button
                       type="button"
