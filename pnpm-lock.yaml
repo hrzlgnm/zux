@@ -217,10 +217,10 @@ importers:
         version: 0.5.2
       vis-data:
         specifier: ^8.0.4
-        version: 8.0.6(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
+        version: 8.0.7(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
       vis-network:
         specifier: ^10.1.0
-        version: 10.3.14(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.3)(vis-data@8.0.6(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)))(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
+        version: 10.3.14(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.3)(vis-data@8.0.7(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)))(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1
@@ -1105,8 +1105,8 @@ packages:
   magic-string@1.5.3:
     resolution: {integrity: sha512-0sEF9Kk18C0lziFk/Dkn8b3q4pCSNp19gNJeWY1FfjMFAjIgq/PgGCq9qzwoTRSVNRkR+lNG0lM7wnsncgmB1w==}
 
-  minimatch@11.0.27:
-    resolution: {integrity: sha512-HQaSFmoT5Cy7s1cXEk2XeYHHywac41rzs7TKboATQgUyaXmgEt+V+MEBknUdMkDTSaEdjUm4UPmOCrWUafR9/Q==}
+  minimatch@11.0.28:
+    resolution: {integrity: sha512-jtXG/cRrI1RoEbBqbbMYLA/+rXk52vFbsbo5wW4+YnBnUwhQHbVT0/mPgdfwTlKq2m2MGRrWKELY/UomAaL0VQ==}
     engines: {node: 20 || >=22}
 
   mri@1.2.0:
@@ -1346,8 +1346,8 @@ packages:
     resolution: {integrity: sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==}
     hasBin: true
 
-  vis-data@8.0.6:
-    resolution: {integrity: sha512-6NjsyqWL18ithgkpPqfYGvwx7JlrxgO0MkMJdZus4eovFl6ebUjNcn/UEzgm5NWvCAz4psUgkvcdLyAXFxeeDg==}
+  vis-data@8.0.7:
+    resolution: {integrity: sha512-t+0vILSlhhiCTcqTeixpdC4WYvLaKO5sW8R5eNn0oYS2ppm+I+wHGff5vJ+kD4W8JoXqZ0wKSLNb5TP/i4Mfeg==}
     peerDependencies:
       uuid: ^3.4.0 || ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^13.0.0 || ^14.0.0
       vis-util: '>=6.0.0'
@@ -1515,7 +1515,7 @@ snapshots:
     dependencies:
       '@eslint/object-schema': 3.0.5
       debug: 4.4.3
-      minimatch: 11.0.27
+      minimatch: 11.0.28
     transitivePeerDependencies:
       - supports-color
 
@@ -1844,7 +1844,7 @@ snapshots:
       '@typescript-eslint/types': 8.77.0
       '@typescript-eslint/visitor-keys': 8.77.0
       debug: 4.4.3
-      minimatch: 11.0.27
+      minimatch: 11.0.28
       semver: 7.8.6
       tinyglobby: 0.2.17
       ts-api-utils: 2.5.0(typescript@6.0.3)
@@ -2011,7 +2011,7 @@ snapshots:
       imurmurhash: 0.1.4
       is-glob: 4.0.3
       json-stable-stringify-without-jsonify: 1.0.1
-      minimatch: 11.0.27
+      minimatch: 11.0.28
       natural-compare: 1.4.0
       optionator: 0.9.4
     transitivePeerDependencies:
@@ -2205,7 +2205,7 @@ snapshots:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.6.0
 
-  minimatch@11.0.27:
+  minimatch@11.0.28:
     dependencies:
       '@isaacs/nonrecursive-glob-match': 1.1.13
       brace-expansion: 5.1.6
@@ -2438,18 +2438,18 @@ snapshots:
 
   uuid@14.0.3: {}
 
-  vis-data@8.0.6(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)):
+  vis-data@8.0.7(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)):
     dependencies:
       uuid: 14.0.3
       vis-util: 6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)
 
-  vis-network@10.3.14(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.3)(vis-data@8.0.6(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)))(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)):
+  vis-network@10.3.14(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.3)(vis-data@8.0.7(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)))(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)):
     dependencies:
       '@egjs/hammerjs': 2.0.17
       component-emitter: 2.0.0
       keycharm: 0.4.0
       uuid: 14.0.3
-      vis-data: 8.0.6(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
+      vis-data: 8.0.7(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
       vis-util: 6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)
 
   vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0):
