@@ -291,8 +291,7 @@
       <span class="mobile-title">zux <span class="mobile-version">v{pkg.version}</span></span>
     </header>
     <button
-      class="backdrop"
-      class:open={drawerOpen}
+      class={['backdrop', { open: drawerOpen }]}
       type="button"
       aria-label="Close menu"
       tabindex={drawerOpen ? 0 : -1}
