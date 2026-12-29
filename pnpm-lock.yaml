@@ -217,10 +217,10 @@ importers:
         version: 0.5.2
       vis-data:
         specifier: ^8.0.4
-        version: 8.0.7(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
+        version: 8.0.8(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
       vis-network:
         specifier: ^10.1.0
-        version: 10.3.18(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.3)(vis-data@8.0.7(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)))(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
+        version: 10.3.18(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.3)(vis-data@8.0.8(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)))(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
     devDependencies:
       '@eslint/js':
         specifier: 10.0.1
@@ -1311,8 +1311,8 @@ packages:
     resolution: {integrity: sha512-sf4i37nQ2LBx4m3wB74y+ubopq6W/dIzXg0FDGjsYnZHVa1Da8FH853wlL2gtUhg+xJXjfk3kUZS3BRoQeoQBQ==}
     engines: {node: '>=6'}
 
-  ts-api-utils@2.5.0:
-    resolution: {integrity: sha512-OJ/ibxhPlqrMM0UiNHJ/0CKQkoKF243/AEmplt3qpRgkW8VG7IfOS41h7V8TjITqdByHzrjcS/2si+y4lIh8NA==}
+  ts-api-utils@2.5.1:
+    resolution: {integrity: sha512-wscL7l0oyUINhMEGswuaB2APas0nnSyUDSNvesxqTYr4LApo+6f3Q7dMsDKfvKrvBb0SqBqugccb+uJYvnBESA==}
     engines: {node: '>=18.12'}
     peerDependencies:
       typescript: '>=4.8.4'
@@ -1346,8 +1346,8 @@ packages:
     resolution: {integrity: sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==}
     hasBin: true
 
-  vis-data@8.0.7:
-    resolution: {integrity: sha512-t+0vILSlhhiCTcqTeixpdC4WYvLaKO5sW8R5eNn0oYS2ppm+I+wHGff5vJ+kD4W8JoXqZ0wKSLNb5TP/i4Mfeg==}
+  vis-data@8.0.8:
+    resolution: {integrity: sha512-Z9XYm1STIC+81YLoFrEmmYB1wNBRWnjp6Qz7fbJbEGW8oGacvZ2iuaazFlBi7/SJ97zWqs5IHiol9FLXc9oS1Q==}
     peerDependencies:
       uuid: ^3.4.0 || ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^13.0.0 || ^14.0.0
       vis-util: '>=6.0.0'
@@ -1782,7 +1782,7 @@ snapshots:
       eslint: 10.17.0
       ignore: 7.0.18
       natural-compare: 1.4.0
-      ts-api-utils: 2.5.0(typescript@6.0.3)
+      ts-api-utils: 2.5.1(typescript@6.0.3)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
@@ -1828,7 +1828,7 @@ snapshots:
       '@typescript-eslint/utils': 8.77.0(eslint@10.17.0)(typescript@6.0.3)
       debug: 4.4.3
       eslint: 10.17.0
-      ts-api-utils: 2.5.0(typescript@6.0.3)
+      ts-api-utils: 2.5.1(typescript@6.0.3)
       typescript: 6.0.3
     transitivePeerDependencies:
       - '@typescript/native'
@@ -1847,7 +1847,7 @@ snapshots:
       minimatch: 11.0.28
       semver: 7.8.6
       tinyglobby: 0.2.17
-      ts-api-utils: 2.5.0(typescript@6.0.3)
+      ts-api-utils: 2.5.1(typescript@6.0.3)
       typescript: 6.0.3
     transitivePeerDependencies:
       - supports-color
@@ -2405,7 +2405,7 @@ snapshots:
 
   totalist@3.0.1: {}
 
-  ts-api-utils@2.5.0(typescript@6.0.3):
+  ts-api-utils@2.5.1(typescript@6.0.3):
     dependencies:
       typescript: 6.0.3
 
@@ -2438,18 +2438,18 @@ snapshots:
 
   uuid@14.0.3: {}
 
-  vis-data@8.0.7(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)):
+  vis-data@8.0.8(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)):
     dependencies:
       uuid: 14.0.3
       vis-util: 6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)
 
-  vis-network@10.3.18(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.3)(vis-data@8.0.7(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)))(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)):
+  vis-network@10.3.18(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)(keycharm@0.4.0)(uuid@14.0.3)(vis-data@8.0.8(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)))(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)):
     dependencies:
       '@egjs/hammerjs': 2.0.17
       component-emitter: 2.0.0
       keycharm: 0.4.0
       uuid: 14.0.3
-      vis-data: 8.0.7(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
+      vis-data: 8.0.8(uuid@14.0.3)(vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0))
       vis-util: 6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0)
 
   vis-util@6.1.0(@egjs/hammerjs@2.0.17)(component-emitter@2.0.0):
