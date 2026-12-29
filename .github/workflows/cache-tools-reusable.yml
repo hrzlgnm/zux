@@ -13,9 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - os: "ubuntu-22.04"
-            symbol: 🐧
-          - os: "ubuntu-24.04"
+          - os: "ubuntu-26.04"
             symbol: 🐧
           - os: "macos-latest"
             symbol: 🍏

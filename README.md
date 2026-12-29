@@ -150,6 +150,9 @@ environment variable has no effect on other platforms. See the crate's
 You can download the latest version of the application from the
 [GitHub Release page](https://github.com/hrzlgnm/zux/releases/latest)
 
+Linux release builds are built on and supported for Ubuntu 26.04 or newer
+(glibc 2.43); older releases may work but are not supported.
+
 ### WinGet installation
 
 To install on Windows via WinGet, run the following command:
