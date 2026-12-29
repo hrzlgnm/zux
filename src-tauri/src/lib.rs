@@ -107,6 +107,7 @@ fn can_auto_update() -> bool {
 
 /// How the main window is created.
 #[cfg(desktop)]
+#[derive(Clone, Serialize, Debug, PartialEq)]
 struct WindowChrome {
     decorate: bool,
     start_maximized: bool,
