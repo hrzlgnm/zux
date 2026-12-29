@@ -25,12 +25,15 @@ Before each commit, compare its complete diff with the filters in `.github/workf
 | `svelte-check` | repository root | `pnpm run check` |
 | `e2e` | repository root | `pnpm run test:e2e` |
 
-CI also fails when a function scores above 30 on [CRAP](https://github.com/minikin/cargo-crap), i.e. is complex and barely tested, among the Rust functions a pull request changes. Fix a violation by adding tests or by splitting the function; there is no allowlist. To check locally:
+CI also fails when a function scores above 30 on [CRAP](https://github.com/minikin/cargo-crap), i.e. is complex and barely tested: Rust functions a pull request changes, and every function in the frontend's JavaScript and TypeScript files. Functions inside `.svelte` files are not scored. Fix a violation by adding tests or by splitting the function; there is no allowlist. To check locally:
 
 ```bash
 # Rust (needs cargo-llvm-cov 0.9.4 and cargo-crap 0.13.0)
 cargo llvm-cov --workspace --locked --lcov --output-path target/lcov.info
 cargo crap --workspace --lcov target/lcov.info --fail-above
+
+# Frontend
+pnpm run test --coverage && pnpm run crap
 ```
 
 - Install the Playwright browser once with `pnpm exec playwright install chromium` if needed.

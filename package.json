@@ -18,6 +18,7 @@
     "lint": "svelte-kit sync && eslint src",
     "lint:fix": "svelte-kit sync && eslint src --fix",
     "test": "svelte-kit sync && vitest run",
+    "crap": "crapts --coverage coverage/lcov.info --fail-above",
     "test:e2e": "playwright test",
     "tauri": "tauri"
   },
@@ -38,6 +39,7 @@
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
+    "@minikin_/crapts": "0.2.0",
     "@playwright/test": "1.66.1",
     "@sveltejs/adapter-static": "4.0.2",
     "@sveltejs/kit": "3.7.0",
@@ -45,6 +47,7 @@
     "@sveltejs/vite-plugin-svelte": "7.4.0",
     "@tauri-apps/cli": "2.13.1",
     "@types/node": "26.6.12",
+    "@vitest/coverage-v8": "5.1.2",
     "eslint": "10.17.0",
     "eslint-config-prettier": "10.2.0",
     "eslint-plugin-svelte": "3.24.1",
