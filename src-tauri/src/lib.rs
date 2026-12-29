@@ -105,43 +105,59 @@ fn can_auto_update() -> bool {
     true
 }
 
-/// Creates the main application window.
+/// How the main window is created.
+#[cfg(desktop)]
+#[derive(Clone, Serialize, Debug, PartialEq)]
+struct WindowChrome {
+    decorate: bool,
+    start_maximized: bool,
+}
+
+/// Decides how the main window starts in the given kind of session.
 ///
-/// The window is created programmatically (rather than via `tauri.conf.json`)
-/// so its decoration state can be decided at creation time, which is the only
-/// point at which it reliably takes effect: Wayland/GTK and X11 do not honor
-/// runtime decoration changes once the window is mapped. Tiling Wayland
-/// compositors therefore start borderless, while every other session starts
-/// decorated.
+/// Tiling Wayland compositors start borderless, while every other session
+/// starts decorated.
 ///
 /// On non-tiling Wayland the minimize/maximize/close buttons are dead after the
 /// window is created hidden and shown, unless the window is created maximized:
 /// a creation-time reconfigure wires the buttons up, avoiding any runtime
 /// toggle/cycle.
+#[cfg(target_os = "linux")]
+fn window_chrome(wayland: bool, tiling: bool) -> WindowChrome {
+    WindowChrome {
+        decorate: !(wayland && tiling),
+        start_maximized: wayland && !tiling,
+    }
+}
+
+/// Creates the main application window.
+///
+/// The window is created programmatically (rather than via `tauri.conf.json`)
+/// so its decoration state can be decided at creation time, which is the only
+/// point at which it reliably takes effect: Wayland/GTK and X11 do not honor
+/// runtime decoration changes once the window is mapped.
 #[cfg(desktop)]
 fn create_main_window(
     app: &tauri::AppHandle,
 ) -> Result<tauri::WebviewWindow, Box<dyn std::error::Error>> {
     #[cfg(target_os = "linux")]
-    let wayland = webkit2gtk_nvidia_quirk::is_wayland_session();
-    #[cfg(target_os = "linux")]
-    let tiling = webkit2gtk_nvidia_quirk::is_tiling_compositor();
-    #[cfg(target_os = "linux")]
-    let decorate = !(wayland && tiling);
-    #[cfg(target_os = "linux")]
-    let start_maximized = wayland && !tiling;
+    let chrome = window_chrome(
+        webkit2gtk_nvidia_quirk::is_wayland_session(),
+        webkit2gtk_nvidia_quirk::is_tiling_compositor(),
+    );
     #[cfg(not(target_os = "linux"))]
-    let decorate = true;
-    #[cfg(not(target_os = "linux"))]
-    let start_maximized = false;
+    let chrome = WindowChrome {
+        decorate: true,
+        start_maximized: false,
+    };
 
     let mut builder =
         tauri::WebviewWindowBuilder::new(app, "main", tauri::WebviewUrl::App("index.html".into()))
             .title("zux — mDNS-SD Visualizer")
             .inner_size(1200.0, 800.0)
-            .decorations(decorate)
+            .decorations(chrome.decorate)
             .visible(false);
-    if start_maximized {
+    if chrome.start_maximized {
         builder = builder.maximized(true);
     }
     let window = builder.build().map_err(|e| {
@@ -245,4 +261,46 @@ pub fn run_mobile() {
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
+}
+
+#[cfg(all(test, desktop))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_every_log_level_ignoring_case() {
+        for (input, expected) in [
+            ("trace", LevelFilter::Trace),
+            ("debug", LevelFilter::Debug),
+            ("info", LevelFilter::Info),
+            ("warn", LevelFilter::Warn),
+            ("error", LevelFilter::Error),
+            ("DEBUG", LevelFilter::Debug),
+        ] {
+            assert_eq!(parse_log_level(input), expected, "{input}");
+        }
+    }
+
+    #[test]
+    fn falls_back_to_info_for_unknown_log_levels() {
+        assert_eq!(parse_log_level("verbose"), LevelFilter::Info);
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn only_tiling_wayland_sessions_start_borderless() {
+        assert!(!window_chrome(true, true).decorate);
+        assert!(window_chrome(true, false).decorate);
+        assert!(window_chrome(false, true).decorate);
+        assert!(window_chrome(false, false).decorate);
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn only_floating_wayland_sessions_start_maximized() {
+        assert!(window_chrome(true, false).start_maximized);
+        assert!(!window_chrome(true, true).start_maximized);
+        assert!(!window_chrome(false, true).start_maximized);
+        assert!(!window_chrome(false, false).start_maximized);
+    }
 }

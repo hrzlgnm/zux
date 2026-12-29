@@ -3,6 +3,8 @@
 .DS_Store
 node_modules
 /build
+/target/
+/coverage/
 /.svelte-kit
 /package
 .env

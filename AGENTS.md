@@ -16,13 +16,25 @@ Before each commit, compare its complete diff with the filters in `.github/workf
 
 | Filter | Working directory | Command |
 | --- | --- | --- |
-| `rust` | `src-tauri/` | `cargo clippy -- -D warnings` |
-| `fmt` | `src-tauri/` | `cargo fmt --check` |
+| `rust` | repository root | `cargo clippy --tests -- -D warnings` |
+| `rust` | repository root | `cargo test` |
+| `fmt` | repository root | `cargo fmt --check` |
 | `tests` | repository root | `pnpm test` |
 | `lint` | repository root | `pnpm run lint` |
 | `prettier` | repository root | `pnpm run format:check` |
 | `svelte-check` | repository root | `pnpm run check` |
 | `e2e` | repository root | `pnpm run test:e2e` |
+
+CI also fails when a function scores above 30 on [CRAP](https://github.com/minikin/cargo-crap), i.e. is complex and barely tested: Rust functions a pull request changes, and every function in the frontend's JavaScript and TypeScript files. Functions inside `.svelte` files are not scored. Fix a violation by adding tests or by splitting the function; there is no allowlist. To check locally:
+
+```bash
+# Rust (needs cargo-llvm-cov 0.9.4 and cargo-crap 0.13.0)
+cargo llvm-cov --workspace --locked --lcov --output-path target/lcov.info
+cargo crap --workspace --lcov target/lcov.info --base origin/main --fail-changed
+
+# Frontend
+pnpm run test --coverage && pnpm run crap
+```
 
 - Install the Playwright browser once with `pnpm exec playwright install chromium` if needed.
 - After changing a workflow, run `actionlint` in addition to its matching checks.
@@ -41,7 +53,7 @@ Before each commit, compare its complete diff with the filters in `.github/workf
 - Test AUR packaging from the repository root with `~/.local/bin/test-aur-local --variant=both`; use `source` or `bin` for one package. `--no-build` is only for generator/lint smoke tests, `--no-install` skips binary installation, and `--no-cleanup` or `--keep-dir=<path>` retains artifacts.
 - Tauri packages `CHANGELOG.md` as `/usr/share/doc/zux/changelog.gz` for deb and `/usr/share/doc/zux/changelog` for rpm. Keep `bundle.linux.deb.changelog` and `bundle.linux.rpm.files` in `src-tauri/tauri.conf.json` pointed at that upstream Markdown, not a Debian-format changelog.
 - `docs/zux.1` ships as `/usr/share/man/man1/zux.1` through Tauri and `packaging/aur/generate-zux.sh`. Keep it and README's `Command line options` synchronized with every `clap::Parser` `Cli` flag in `src-tauri/src/lib.rs`, including Linux-only NVIDIA/dmabuf flags.
-- `CHANGELOG.md` and the `vMAJOR.MINOR.PATCH` tags are managed by release-please (`release-please-config.json` + `.release-please-manifest.json`); never edit the changelog or push version tags manually. Merge the `release-please` Release PR to tag and open a draft release; the release workflow uploads all assets into the draft and publishes it automatically once every build job is green, which fires downstream `release: [released]` packaging workflows. Never publish a draft by hand. Version bumps land in the Release PR for `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, and `src-tauri/Cargo.lock` (release-please bumps the first three via `extra-files`; a `sync-cargo-lock` job relocks the fourth); release jobs check out the release SHA directly without re-setting versions.
+- `CHANGELOG.md` and the `vMAJOR.MINOR.PATCH` tags are managed by release-please (`release-please-config.json` + `.release-please-manifest.json`); never edit the changelog or push version tags manually. Merge the `release-please` Release PR to tag and open a draft release; the release workflow uploads all assets into the draft and publishes it automatically once every build job is green, which fires downstream `release: [released]` packaging workflows. Never publish a draft by hand. Version bumps land in the Release PR for `package.json`, `src-tauri/tauri.conf.json`, `src-tauri/Cargo.toml`, and `Cargo.lock` (release-please bumps the first three via `extra-files`; a `sync-cargo-lock` job relocks the fourth); release jobs check out the release SHA directly without re-setting versions.
 
 ## Rust
 

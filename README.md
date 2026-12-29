@@ -9,6 +9,7 @@
 [![zux-viz](https://snapcraft.io/zux-viz/badge.svg)](https://snapcraft.io/zux-viz)
 [![License: MIT](https://img.shields.io/github/license/hrzlgnm/zux)](https://github.com/hrzlgnm/zux/blob/main/LICENSE)
 [![Build Status](https://img.shields.io/github/actions/workflow/status/hrzlgnm/zux/ci.yml)](https://github.com/hrzlgnm/zux/actions)
+[![Test Coverage](https://codecov.io/gh/hrzlgnm/zux/branch/main/graph/badge.svg)](https://codecov.io/gh/hrzlgnm/zux)
 
 # zux
 
@@ -269,7 +270,7 @@ pnpm install
 pnpm run tauri build
 ```
 
-The bundles are created in `src-tauri/target/release/bundle/`.
+The bundles are created in `target/release/bundle/`.
 
 Release binaries are auditable: install
 [cargo-auditable](https://github.com/rust-secure-code/cargo-auditable) and put
