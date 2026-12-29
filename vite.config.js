@@ -40,8 +40,8 @@ export default defineConfig(async () => ({
         }
       : undefined,
     watch: {
-      // 3. tell Vite to ignore watching `src-tauri`
-      ignored: ['**/src-tauri/**'],
+      // 3. tell Vite to ignore watching `src-tauri` and the cargo build output
+      ignored: ['**/src-tauri/**', '**/target/**'],
     },
     fs: {
       // 4. SvelteKit restricts Vite's fs.allow to src/.svelte-kit/node_modules,

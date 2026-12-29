@@ -80,9 +80,12 @@ jobs:
               - 'packaging/aur/**'
             rust:
               - 'src-tauri/**'
+              - 'Cargo.toml'
+              - 'Cargo.lock'
               - '.github/workflows/ci.yml'
             fmt:
               - 'src-tauri/**'
+              - 'Cargo.toml'
             lint:
               - 'src/**'
               - 'package.json'
@@ -130,6 +133,8 @@ jobs:
               - '.github/actions/pnpm-setup/action.yml'
             signer:
               - 'src-tauri/**'
+              - 'Cargo.toml'
+              - 'Cargo.lock'
               - 'package.json'
               - 'pnpm-lock.yaml'
               - '.github/workflows/ci.yml'
@@ -201,12 +206,10 @@ jobs:
       - name: 📦 Cache Rust builds
         uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
-          workspaces: src-tauri
           shared-key: "stable-ubuntu-24.04"
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: 🔍 Check
         run: cargo clippy -- -D warnings
-        working-directory: src-tauri
 
   fmt:
     name: "🎨 Format"
@@ -223,7 +226,6 @@ jobs:
           components: rustfmt
       - name: 🎨 Check formatting
         run: cargo fmt --check
-        working-directory: src-tauri
 
   # Runs first among the pnpm jobs so it saves pnpm/setup's shared
   # lockfile-verification cache; eslint, svelte-check, e2e, and signer-check
@@ -408,10 +410,10 @@ jobs:
       - name: 🔒 Verify lockfile is fully maximized
         shell: bash
         run: |
-          cargo update --manifest-path src-tauri/Cargo.toml
-          if ! git diff --quiet -- src-tauri/Cargo.lock; then
+          cargo update
+          if ! git diff --quiet -- Cargo.lock; then
             echo "::error::Cargo.lock is not fully maximized. Run Renovate lock maintenance and let release-please refresh this PR (CI re-runs automatically on the update)."
-            git diff --stat -- src-tauri/Cargo.lock
+            git diff --stat -- Cargo.lock
             exit 1
           fi
           echo "Cargo.lock is fully maximized"

@@ -51,14 +51,14 @@ jobs:
 
       - name: 🔒 Sync Cargo.lock with the bumped Cargo.toml
         shell: bash
-        run: cargo update --workspace --manifest-path src-tauri/Cargo.toml
+        run: cargo update --workspace
 
       - name: 📤 Commit Cargo.lock if changed
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH: release-please--branches--main--components--zux
-          FILE_PATH: src-tauri/Cargo.lock
+          FILE_PATH: Cargo.lock
         run: |
           if git diff --quiet -- "$FILE_PATH"; then
             echo "Cargo.lock already in sync"
@@ -190,15 +190,15 @@ jobs:
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: |
-            src-tauri/target/**/release/zux
-            src-tauri/target/**/release/zux.exe
+            target/**/release/zux
+            target/**/release/zux.exe
 
       - name: 🛡️ Attest SBOM (plain binary)
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: |
-            src-tauri/target/**/release/zux
-            src-tauri/target/**/release/zux.exe
+            target/**/release/zux
+            target/**/release/zux.exe
           sbom-path: sbom.spdx.json
 
       - name: 📦 Build and publish bundles
@@ -220,8 +220,8 @@ jobs:
         run: |
           $certThumbprint = "4f3cc75f545c898d57c5cc4349873a3bff8d4527"
           $targets = @(
-            Get-ChildItem -Path "src-tauri/target/release/bundle/msi" -Filter "*.msi" -File -Recurse
-            Get-ChildItem -Path "src-tauri/target/release/bundle/nsis" -Filter "*.exe" -File
+            Get-ChildItem -Path "target/release/bundle/msi" -Filter "*.msi" -File -Recurse
+            Get-ChildItem -Path "target/release/bundle/nsis" -Filter "*.exe" -File
           )
           if ($targets.Count -eq 0) {
             throw "No Windows bundle executables found to verify"
@@ -244,17 +244,17 @@ jobs:
         if: matrix.os == 'macos-latest'
         shell: bash
         run: |
-          codesign --verify --deep --strict --verbose=2 "src-tauri/target/universal-apple-darwin/release/bundle/macos/zux.app"
+          codesign --verify --deep --strict --verbose=2 "target/universal-apple-darwin/release/bundle/macos/zux.app"
 
       - name: 🛡️ Attest build provenance (bundles)
         uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4
         with:
           subject-path: |
-            src-tauri/target/**/release/bundle/nsis/*
-            src-tauri/target/**/release/bundle/dmg/*.dmg
-            src-tauri/target/**/release/bundle/deb/*.deb
-            src-tauri/target/**/release/bundle/rpm/*.rpm
-            src-tauri/target/**/release/bundle/msi/*
+            target/**/release/bundle/nsis/*
+            target/**/release/bundle/dmg/*.dmg
+            target/**/release/bundle/deb/*.deb
+            target/**/release/bundle/rpm/*.rpm
+            target/**/release/bundle/msi/*
 
   android-release:
     needs: [release-please]
@@ -316,7 +316,7 @@ jobs:
           cache: gradle
           cache-dependency-path: |
             pnpm-lock.yaml
-            src-tauri/Cargo.lock
+            Cargo.lock
             src-tauri/Cargo.toml
             src-tauri/tauri.conf.json
           # The Gradle wrapper is downloaded only after this step, so the

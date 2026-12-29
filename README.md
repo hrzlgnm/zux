@@ -269,7 +269,7 @@ pnpm install
 pnpm run tauri build
 ```
 
-The bundles are created in `src-tauri/target/release/bundle/`.
+The bundles are created in `target/release/bundle/`.
 
 Release binaries are auditable: install
 [cargo-auditable](https://github.com/rust-secure-code/cargo-auditable) and put
