@@ -643,7 +643,7 @@ describe('service type events', () => {
       api.onServiceResolved.mockResolvedValue(unlisten)
       api.onServiceRemoved.mockResolvedValue(unlisten)
       await store.setupEventListeners()
-      const notify = api.onServiceTypeFound.mock.calls[0][0]
+      const notify = api.onServiceTypeFound.mock.lastCall![0]
       for (const service_type of found) {
         notify({ service_type })
         vi.advanceTimersByTime(service_type.startsWith('_flushed') ? 50 : 0)
