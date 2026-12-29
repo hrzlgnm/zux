@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.25.5](https://github.com/hrzlgnm/zux/compare/v1.25.4...v1.25.5) (2026-12-29)
+
+
+### Dependencies
+
+* lock file maintenance ([#827](https://github.com/hrzlgnm/zux/issues/827)) ([9769283](https://github.com/hrzlgnm/zux/commit/97692834f438b77f46aae76f692ecc7ec6044aa2))
+* update ghcr.io/hrzlgnm/tauri-builder-arch-aur:v1 docker digest to 2901aa1 ([#825](https://github.com/hrzlgnm/zux/issues/825)) ([78c2f60](https://github.com/hrzlgnm/zux/commit/78c2f608f6c023ad8e602079b19ed113519f95e4))
+
+
+### Miscellaneous Chores
+
+* migrate class directives to class attributes ([#823](https://github.com/hrzlgnm/zux/issues/823)) ([39485be](https://github.com/hrzlgnm/zux/commit/39485be3e9dd0c6eaa2a3ddff21b0058cc4e433c))
+
+
+### Continuous Integration
+
+* add a root cargo workspace, CRAP gates and Codecov uploads ([#829](https://github.com/hrzlgnm/zux/issues/829)) ([b3c82ab](https://github.com/hrzlgnm/zux/commit/b3c82ab41e432668f381bcf71758b0faf3c25d51))
+* align release build target with Ubuntu 26.04 ([#828](https://github.com/hrzlgnm/zux/issues/828)) ([989b796](https://github.com/hrzlgnm/zux/commit/989b79645b2cdbc6bd891b5c7bdf25b9425c152f))
+
 ## [1.25.4](https://github.com/hrzlgnm/zux/compare/v1.25.3...v1.25.4) (2026-12-28)
 
 
