@@ -209,7 +209,7 @@ jobs:
           shared-key: "stable-ubuntu-24.04"
           save-if: ${{ github.ref == 'refs/heads/main' }}
       - name: 🔍 Check
-        run: cargo clippy -- -D warnings
+        run: cargo clippy --tests -- -D warnings
 
   fmt:
     name: "🎨 Format"

@@ -16,7 +16,7 @@ Before each commit, compare its complete diff with the filters in `.github/workf
 
 | Filter | Working directory | Command |
 | --- | --- | --- |
-| `rust` | repository root | `cargo clippy -- -D warnings` |
+| `rust` | repository root | `cargo clippy --tests -- -D warnings` |
 | `fmt` | repository root | `cargo fmt --check` |
 | `tests` | repository root | `pnpm test` |
 | `lint` | repository root | `pnpm run lint` |

@@ -261,3 +261,45 @@ pub fn run_mobile() {
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
+
+#[cfg(all(test, desktop))]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parses_every_log_level_ignoring_case() {
+        for (input, expected) in [
+            ("trace", LevelFilter::Trace),
+            ("debug", LevelFilter::Debug),
+            ("info", LevelFilter::Info),
+            ("warn", LevelFilter::Warn),
+            ("error", LevelFilter::Error),
+            ("DEBUG", LevelFilter::Debug),
+        ] {
+            assert_eq!(parse_log_level(input), expected, "{input}");
+        }
+    }
+
+    #[test]
+    fn falls_back_to_info_for_unknown_log_levels() {
+        assert_eq!(parse_log_level("verbose"), LevelFilter::Info);
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn only_tiling_wayland_sessions_start_borderless() {
+        assert!(!window_chrome(true, true).decorate);
+        assert!(window_chrome(true, false).decorate);
+        assert!(window_chrome(false, true).decorate);
+        assert!(window_chrome(false, false).decorate);
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn only_floating_wayland_sessions_start_maximized() {
+        assert!(window_chrome(true, false).start_maximized);
+        assert!(!window_chrome(true, true).start_maximized);
+        assert!(!window_chrome(false, true).start_maximized);
+        assert!(!window_chrome(false, false).start_maximized);
+    }
+}
