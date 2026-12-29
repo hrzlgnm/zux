@@ -25,6 +25,11 @@ vi.mock('@tauri-apps/api/core', () => ({
   isTauri: () => tauriMocks.isTauri,
 }))
 
+vi.mock('@tauri-apps/api/app', () => ({ setTheme: vi.fn() }))
+vi.mock('@tauri-apps/api/window', () => ({
+  getCurrentWindow: () => ({ setTheme: vi.fn() }),
+}))
+
 const storeData = vi.hoisted(() => ({ data: new Map<string, unknown>() }))
 
 vi.mock('@tauri-apps/plugin-store', () => ({
@@ -60,6 +65,7 @@ import {
   setDiscoveryMode,
   resetDiscoveryModeResolved,
   daemonStatus,
+  defaultPhysicsConfig,
   initDaemonStatus,
 } from './store'
 import type { DaemonStatus } from './api'
@@ -472,5 +478,287 @@ describe('daemon status', () => {
     } finally {
       tauriMocks.isTauri = true
     }
+  })
+})
+
+// Cooldowns, listeners and seen instances live in module state, so these
+// suites load a fresh copy of the store for every test.
+async function loadStore() {
+  vi.resetModules()
+  const store = await import('./store')
+  const api = vi.mocked(await import('./api'))
+  api.browseMany.mockClear()
+  api.browseTypes.mockClear()
+  api.stopBrowse.mockReset().mockResolvedValue(undefined)
+  api.localNetworkStatus.mockReset().mockResolvedValue('granted')
+  return { store, api }
+}
+
+describe('stats', () => {
+  it('counts nodes by group and all edges', async () => {
+    vi.useFakeTimers()
+    try {
+      const { store } = await loadStore()
+      store.enqueueMdnsEvent({
+        type: 'service-type-added',
+        data: { service_type: '_ssh._tcp.local.' },
+      })
+      store.enqueueMdnsEvent({ type: 'service-added', data: discovered() })
+      vi.advanceTimersByTime(50)
+
+      expect(get(store.stats)).toEqual({
+        types: 2,
+        instances: 1,
+        hosts: 1,
+        addresses: 1,
+        edges: get(store.graphEdges).size,
+      })
+      expect(get(store.graphEdges).size).toBeGreaterThan(0)
+    } finally {
+      vi.useRealTimers()
+    }
+  })
+})
+
+describe('physics config', () => {
+  const saved = { ...defaultPhysicsConfig, springLength: 200 }
+
+  beforeEach(() => storeData.data.set('physicsConfig', saved))
+  afterEach(() => storeData.data.clear())
+
+  it('restores the saved config', async () => {
+    const { store } = await loadStore()
+
+    await store.initPhysicsConfig()
+
+    expect(get(store.physicsConfig)).toEqual(saved)
+  })
+
+  it('keeps a config changed before the saved one was read', async () => {
+    const { store } = await loadStore()
+    const changed = { ...defaultPhysicsConfig, damping: 0.9 }
+
+    const loading = store.initPhysicsConfig()
+    store.physicsConfig.set(changed)
+    await loading
+
+    expect(get(store.physicsConfig)).toEqual(changed)
+  })
+})
+
+describe('theme', () => {
+  function stubDocument() {
+    const root = { style: { setProperty: vi.fn(), colorScheme: '' } }
+    vi.stubGlobal('document', { documentElement: root })
+    return root
+  }
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+    storeData.data.clear()
+    tauriMocks.isTauri = true
+  })
+
+  it('follows the system theme until a theme is chosen', async () => {
+    tauriMocks.isTauri = false
+    const root = stubDocument()
+    let notify: (event: { matches: boolean }) => void = () => {}
+    vi.stubGlobal('window', {
+      matchMedia: () => ({
+        matches: false,
+        addEventListener: (_: string, listener: typeof notify) => (notify = listener),
+      }),
+    })
+    const { store } = await loadStore()
+
+    await store.initTheme()
+    expect(root.style.colorScheme).toBe('light')
+
+    notify({ matches: true })
+    expect(root.style.colorScheme).toBe('dark')
+
+    store.setTheme('light')
+    notify({ matches: false })
+    notify({ matches: true })
+    expect(root.style.colorScheme).toBe('light')
+  })
+
+  it('follows the system theme on webviews with only the legacy listener API', async () => {
+    tauriMocks.isTauri = false
+    const root = stubDocument()
+    let notify: (event: { matches: boolean }) => void = () => {}
+    vi.stubGlobal('window', {
+      matchMedia: () => ({
+        matches: true,
+        addListener: (listener: typeof notify) => (notify = listener),
+      }),
+    })
+    const { store } = await loadStore()
+
+    await store.initTheme()
+    expect(root.style.colorScheme).toBe('dark')
+
+    notify({ matches: false })
+    expect(root.style.colorScheme).toBe('light')
+  })
+
+  it('restores the saved theme', async () => {
+    storeData.data.set('theme', 'light')
+    const { store } = await loadStore()
+
+    await store.initTheme()
+
+    expect(get(store.currentTheme)).toBe('light')
+  })
+
+  it('ignores a saved theme that no longer exists', async () => {
+    storeData.data.set('theme', 'retired-theme')
+    const { store } = await loadStore()
+    const initial = get(store.currentTheme)
+
+    await store.initTheme()
+
+    expect(get(store.currentTheme)).toBe(initial)
+  })
+
+  it('saves a newly chosen theme', async () => {
+    const { store } = await loadStore()
+    await store.initTheme()
+
+    store.setTheme('light')
+
+    await vi.waitFor(() => expect(storeData.data.get('theme')).toBe('light'))
+  })
+})
+
+describe('service type events', () => {
+  // Types the store browses once the pending batch is flushed.
+  async function browsedAfter(mode: 'all' | 'phones', found: string[]) {
+    vi.useFakeTimers()
+    try {
+      const { store, api } = await loadStore()
+      store.discoveryMode.set(mode)
+      const unlisten = vi.fn()
+      api.onServiceTypeFound.mockResolvedValue(unlisten)
+      api.onServiceResolved.mockResolvedValue(unlisten)
+      api.onServiceRemoved.mockResolvedValue(unlisten)
+      await store.setupEventListeners()
+      const notify = api.onServiceTypeFound.mock.calls[0][0]
+      for (const service_type of found) {
+        notify({ service_type })
+        vi.advanceTimersByTime(service_type.startsWith('_flushed') ? 50 : 0)
+      }
+      vi.advanceTimersByTime(50)
+      return api.browseMany.mock.calls.flatMap(([types]) => types)
+    } finally {
+      vi.useRealTimers()
+    }
+  }
+
+  it('browses every new type once', async () => {
+    const http = '_http._tcp.local.'
+    const flushed = '_flushed._tcp.local.'
+
+    expect(await browsedAfter('all', [http, http, flushed, flushed])).toEqual([http, flushed])
+  })
+
+  it('skips subtypes', async () => {
+    expect(await browsedAfter('all', ['_printer._sub._http._tcp.local.'])).toEqual([])
+  })
+
+  it('browses only phone types in phones mode', async () => {
+    const phone = PHONE_SERVICE_TYPES[0]
+
+    expect(await browsedAfter('phones', ['_http._tcp.local.', phone])).toEqual([phone])
+  })
+})
+
+describe('restartBrowsing', () => {
+  const types = ['_http._tcp.local.']
+
+  beforeEach(() => {
+    vi.useFakeTimers({ now: 1_000_000 })
+    vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (Linux; Android 16)' })
+    vi.spyOn(console, 'warn').mockImplementation(() => {})
+  })
+
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+    vi.restoreAllMocks()
+  })
+
+  // A foregrounded phone that knows one type and holds one offline node.
+  async function loadSuspendedStore() {
+    const loaded = await loadStore()
+    const { store } = loaded
+    store.localNetworkAccess.set('granted')
+    store.serviceTypes.set(new Set(types))
+    store.graphNodes.set(
+      new Map([['inst', { id: 'inst', label: 'inst', group: 'instance', offline: true }]]),
+    )
+    return loaded
+  }
+
+  type Loaded = Awaited<ReturnType<typeof loadStore>>
+
+  it('stops and browses the known types again', async () => {
+    const { store, api } = await loadSuspendedStore()
+
+    await store.restartBrowsing()
+
+    expect(api.stopBrowse).toHaveBeenCalledOnce()
+    expect(api.browseMany).toHaveBeenCalledExactlyOnceWith(types)
+    expect(api.stopBrowse.mock.invocationCallOrder[0]).toBeLessThan(
+      api.browseMany.mock.invocationCallOrder[0],
+    )
+  })
+
+  it('browses the phone types in phones mode, even before any resolved', async () => {
+    const { store, api } = await loadSuspendedStore()
+    store.discoveryMode.set('phones')
+    store.serviceTypes.set(new Set())
+
+    await store.restartBrowsing()
+
+    expect(api.browseMany).toHaveBeenCalledExactlyOnceWith(PHONE_SERVICE_TYPES)
+  })
+
+  it.each<[string, (loaded: Loaded) => void]>([
+    ['on desktop', () => vi.stubGlobal('navigator', { userAgent: 'Mozilla/5.0 (X11; Linux)' })],
+    ['without network access', ({ store }) => store.localNetworkAccess.set('denied')],
+    ['once access was revoked', ({ api }) => api.localNetworkStatus.mockResolvedValue('denied')],
+    ['without offline nodes', ({ store }) => store.graphNodes.set(new Map())],
+    ['without known service types', ({ store }) => store.serviceTypes.set(new Set())],
+  ])('does nothing %s', async (_, arrange) => {
+    const loaded = await loadSuspendedStore()
+    arrange(loaded)
+
+    await loaded.store.restartBrowsing()
+
+    expect(loaded.api.stopBrowse).not.toHaveBeenCalled()
+    expect(loaded.api.browseMany).not.toHaveBeenCalled()
+  })
+
+  it('restarts once per cooldown', async () => {
+    const { store, api } = await loadSuspendedStore()
+
+    await store.restartBrowsing()
+    vi.advanceTimersByTime(4999)
+    await store.restartBrowsing()
+    expect(api.browseMany).toHaveBeenCalledTimes(1)
+
+    vi.advanceTimersByTime(1)
+    await store.restartBrowsing()
+    expect(api.browseMany).toHaveBeenCalledTimes(2)
+  })
+
+  it('browses again even when stopping fails', async () => {
+    const { store, api } = await loadSuspendedStore()
+    api.stopBrowse.mockRejectedValue(new Error('not browsing'))
+
+    await store.restartBrowsing()
+
+    expect(api.browseMany).toHaveBeenCalledExactlyOnceWith(types)
   })
 })
