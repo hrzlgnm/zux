@@ -699,6 +699,55 @@ describe('service type events', () => {
   })
 })
 
+describe('resolved service events', () => {
+  // Instances in the graph after `types` resolved one instance each.
+  async function resolvedIn(mode: 'all' | 'phones', types: string[]) {
+    vi.useFakeTimers()
+    try {
+      const { store, api } = await loadStore()
+      store.discoveryMode.set(mode)
+      const unlisten = vi.fn()
+      api.onServiceTypeFound.mockResolvedValue(unlisten)
+      api.onServiceResolved.mockResolvedValue(unlisten)
+      api.onServiceRemoved.mockResolvedValue(unlisten)
+      await store.setupEventListeners()
+      const notify = api.onServiceResolved.mock.lastCall![0]
+      for (const service_type of types) {
+        notify({
+          service: {
+            instance_fullname: `inst.${service_type}`,
+            service_type,
+            hostname: 'host.local.',
+            port: 80,
+            addresses: [],
+            subtype: null,
+            live_subtypes: [],
+            txt: [],
+            updated_at_micros: '0',
+            dead: false,
+          },
+        })
+      }
+      vi.advanceTimersByTime(50)
+      return [...get(store.graphNodes).values()]
+        .filter((n) => n.group === 'instance')
+        .map((n) => n.serviceType)
+    } finally {
+      vi.useRealTimers()
+    }
+  }
+
+  it('keeps every phone type in phones mode when reported in lowercase', async () => {
+    const reported = PHONE_SERVICE_TYPES.map((type) => type.toLowerCase())
+
+    expect(await resolvedIn('phones', reported)).toEqual(reported)
+  })
+
+  it('drops other types in phones mode', async () => {
+    expect(await resolvedIn('phones', ['_http._tcp.local.'])).toEqual([])
+  })
+})
+
 describe('restartBrowsing', () => {
   const types = ['_http._tcp.local.']
 
