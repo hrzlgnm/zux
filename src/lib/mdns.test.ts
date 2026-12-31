@@ -140,7 +140,7 @@ describe('deriveUrls', () => {
 
 describe('resolvedToDiscovered', () => {
   it('carries over all live subtypes', () => {
-    const live_subtypes = ['_print._sub._ipp._tcp.local.', '_universal._sub._ipp._tcp.local.']
+    const liveSubtypes = ['_print._sub._ipp._tcp.local.', '_universal._sub._ipp._tcp.local.']
     const discovered = resolvedToDiscovered(
       {
         instance_fullname: 'Printer._ipp._tcp.local.',
@@ -149,14 +149,14 @@ describe('resolvedToDiscovered', () => {
         port: 631,
         addresses: [],
         subtype: null,
-        live_subtypes,
+        live_subtypes: liveSubtypes,
         txt: [],
         updated_at_micros: '0',
         dead: false,
       },
       false,
     )
-    expect(discovered.sub_types).toEqual(live_subtypes)
+    expect(discovered.sub_types).toEqual(liveSubtypes)
   })
 })
 
