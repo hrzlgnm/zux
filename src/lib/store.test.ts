@@ -48,6 +48,7 @@ vi.mock('@tauri-apps/plugin-store', () => ({
 
 import {
   graphNodes,
+  graphEdges,
   serviceTypes,
   localAddresses,
   clearGraph,
@@ -101,6 +102,20 @@ describe('mdns event batching', () => {
     vi.advanceTimersByTime(50)
     expect(get(serviceTypes).has('_http._tcp.local.')).toBe(true)
     expect(get(graphNodes).has('type:_http._tcp.local.')).toBe(true)
+  })
+
+  it('shows one type node when a type is announced in mixed case', () => {
+    const announced = '_FC9F5ED42C8A._tcp.local.'
+    const resolvedType = announced.toLowerCase()
+    enqueueMdnsEvent({ type: 'service-type-added', data: { service_type: announced } })
+    enqueueMdnsEvent({ type: 'service-added', data: discovered({ service_type: resolvedType }) })
+    vi.advanceTimersByTime(50)
+    const types = [...get(graphNodes).values()].filter((n) => n.group === 'service-type')
+    expect(types.map((n) => n.label)).toEqual(['_FC9F5ED42C8A._tcp'])
+    const edge = [...get(graphEdges).values()].find((e) => e.id.startsWith('e:ti:'))
+    expect(edge?.from).toBe(types[0].id)
+    // Restarting browses these, which only works in the announced case.
+    expect(get(serviceTypes)).toContain(announced)
   })
 
   it('flushes early at 200 queued events', () => {

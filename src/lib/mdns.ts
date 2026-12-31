@@ -191,16 +191,13 @@ export function deriveUrls(
   return urls
 }
 
-function stripSuffix(s: string, suffix: string): string | undefined {
-  return s.endsWith(suffix) ? s.slice(0, s.length - suffix.length) : undefined
-}
-
+// The fullname keeps the announced case of the type, while `serviceType` is
+// lowercase.
 export function instanceName(instanceFullname: string, serviceType: string): string {
-  const suffix = serviceType.replace(/\.+$/, '')
+  const suffix = `.${serviceType.replace(/\.+$/, '')}`
   const clean = instanceFullname.replace(/\.+$/, '')
-  const withoutType = stripSuffix(clean, suffix)
-  if (withoutType === undefined) return ''
-  return stripSuffix(withoutType, '.') ?? ''
+  if (clean.slice(-suffix.length).toLowerCase() !== suffix.toLowerCase()) return ''
+  return clean.slice(0, -suffix.length)
 }
 
 export function resolvedToDiscovered(

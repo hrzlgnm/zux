@@ -40,6 +40,8 @@ export const graphNodes = writable<Map<string, GraphNode>>(new Map())
 export const graphEdges = writable<Map<string, GraphEdge>>(new Map())
 export const graphNetwork = writable<Network | null>(null)
 export const selectedNodeId = writable<string | null>(null)
+// Found types keep the announced case, which browsing them again needs.
+// Resolved services add theirs in lowercase, so a type can be in here twice.
 export const serviceTypes = writable<Set<string>>(new Set())
 export const filterQuery = writable<string>('')
 export const disabledGroups = writable<Set<string>>(new Set(['service-type']))
@@ -547,8 +549,9 @@ export const stats = derived([graphNodes, graphEdges], ([$nodes, $edges]) => {
   return { types, instances, hosts, addresses, edges: $edges.size }
 })
 
+// Found types arrive in the announced case, resolved ones in lowercase.
 function typeId(st: string) {
-  return `type:${st}`
+  return `type:${st.toLowerCase()}`
 }
 function instId(name: string, st: string) {
   return `inst:${name}:${st}`
