@@ -40,7 +40,8 @@ export const graphNodes = writable<Map<string, GraphNode>>(new Map())
 export const graphEdges = writable<Map<string, GraphEdge>>(new Map())
 export const graphNetwork = writable<Network | null>(null)
 export const selectedNodeId = writable<string | null>(null)
-// Holds found types in the announced case, which browsing them again needs.
+// Found types keep the announced case, which browsing them again needs.
+// Resolved services add theirs in lowercase, so a type can be in here twice.
 export const serviceTypes = writable<Set<string>>(new Set())
 export const filterQuery = writable<string>('')
 export const disabledGroups = writable<Set<string>>(new Set(['service-type']))
