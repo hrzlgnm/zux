@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.27.0](https://github.com/hrzlgnm/zux/compare/v1.26.0...v1.27.0) (2026-12-31)
+
+
+### Features
+
+* show and filter by all live subtypes of a service ([#840](https://github.com/hrzlgnm/zux/issues/840)) ([fad2a45](https://github.com/hrzlgnm/zux/commit/fad2a4532656ae819798ac08a431180cc3da5564))
+
+
+### Bug Fixes
+
+* handle service types announced in mixed case ([#843](https://github.com/hrzlgnm/zux/issues/843)) ([f923f92](https://github.com/hrzlgnm/zux/commit/f923f925df78f02758809e8cbea5982a87163e5f))
+* show Quick Share devices in phones mode ([#842](https://github.com/hrzlgnm/zux/issues/842)) ([c8fcc79](https://github.com/hrzlgnm/zux/commit/c8fcc79bf8822b29a9522c1ad691f0bc6bb0464e))
+
+
+### Dependencies
+
+* lock file maintenance ([#845](https://github.com/hrzlgnm/zux/issues/845)) ([834929a](https://github.com/hrzlgnm/zux/commit/834929a63ae2bb8fdb1ee6b9af6ccc0f9a28c9a2))
+* update tauri-plugin-mdns to 0.6 ([#838](https://github.com/hrzlgnm/zux/issues/838)) ([1e01338](https://github.com/hrzlgnm/zux/commit/1e01338d8ad2e48ec23dd07063d8e61a2a900154))
+
+
+### Continuous Integration
+
+* anchor the release title match at its end ([#841](https://github.com/hrzlgnm/zux/issues/841)) ([65b054d](https://github.com/hrzlgnm/zux/commit/65b054d246602ed097897b0fe059aac2409f2a40))
+* require the full release title to skip CI ([#837](https://github.com/hrzlgnm/zux/issues/837)) ([cb54f4b](https://github.com/hrzlgnm/zux/commit/cb54f4b690d2f4f1e1ce6fcc38404cd77a5ed836))
+
 ## [1.26.0](https://github.com/hrzlgnm/zux/compare/v1.25.5...v1.26.0) (2026-12-31)
 
 
