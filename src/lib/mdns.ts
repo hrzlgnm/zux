@@ -221,7 +221,7 @@ export function resolvedToDiscovered(
     id: service.instance_fullname,
     name: instanceName(service.instance_fullname, serviceType),
     service_type: serviceType,
-    sub_type: service.subtype,
+    sub_types: service.live_subtypes,
     hostname: service.hostname,
     port: service.port,
     addresses,

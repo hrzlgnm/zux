@@ -147,7 +147,7 @@
     if (n.label.toLowerCase().includes(lower)) return true
     if (n.hostname?.toLowerCase().includes(lower)) return true
     if (n.serviceType?.toLowerCase().includes(lower)) return true
-    if (n.subType?.toLowerCase().includes(lower)) return true
+    if (n.subTypes?.some((s) => s.includes(lower))) return true
     if (n.port?.toString().includes(lower)) return true
     if (n.addresses)
       for (const a of n.addresses) {

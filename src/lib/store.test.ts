@@ -75,7 +75,7 @@ function discovered(overrides: Record<string, unknown> = {}) {
     id: 'inst._http._tcp.local.',
     name: 'inst',
     service_type: '_http._tcp.local.',
-    sub_type: null,
+    sub_types: [],
     hostname: 'host.local.',
     port: 80,
     addresses: [{ ip: '192.168.1.2', interfaces: ['eth0'] }],
@@ -123,6 +123,17 @@ describe('mdns event batching', () => {
     vi.advanceTimersByTime(50)
     const node = get(graphNodes).get('inst:inst:_http._tcp.local.')
     expect(node?.offline).toBe(true)
+  })
+
+  it('updates the subtypes of an instance when it resolves again', () => {
+    const subTypes = () => get(graphNodes).get('inst:inst:_http._tcp.local.')?.subTypes
+    const printer = '_printer._sub._http._tcp.local.'
+    enqueueMdnsEvent({ type: 'service-added', data: discovered({ sub_types: [printer] }) })
+    vi.advanceTimersByTime(50)
+    expect(subTypes()).toEqual([printer])
+    enqueueMdnsEvent({ type: 'service-added', data: discovered() })
+    vi.advanceTimersByTime(50)
+    expect(subTypes()).toEqual([])
   })
 
   it('groups browseMany calls per flush', async () => {

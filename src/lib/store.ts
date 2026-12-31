@@ -754,7 +754,7 @@ function applyServiceAddedToMaps(
         size: 15,
         isLocal: serviceLocal,
         serviceType: d.service_type,
-        subType: d.sub_type ?? undefined,
+        subTypes: d.sub_types,
         hostname: d.hostname,
         port: d.port,
         addresses: d.addresses,
@@ -772,7 +772,7 @@ function applyServiceAddedToMaps(
       addresses: d.addresses,
       txt: d.txt,
       urls: d.urls,
-      subType: d.sub_type ?? undefined,
+      subTypes: d.sub_types,
       isLocal: serviceLocal,
     }
     nodes.set(nId, styleNode({ ...updated, offline: false }))
@@ -1120,7 +1120,7 @@ interface PreviewService {
   id: string
   name: string
   service_type: string
-  sub_type: string | null
+  sub_types: string[]
   hostname: string
   port: number
   addresses: { ip: string; interfaces: string[] }[]
@@ -1133,7 +1133,7 @@ const PREVIEW_SERVICES: PreviewService[] = [
     id: 'Frontend._http._tcp.local.',
     name: 'Frontend',
     service_type: '_http._tcp.local.',
-    sub_type: null,
+    sub_types: [],
     hostname: 'pi-web.local.',
     port: 8080,
     addresses: [{ ip: '192.168.1.10', interfaces: ['eth0'] }],
@@ -1144,7 +1144,7 @@ const PREVIEW_SERVICES: PreviewService[] = [
     id: 'Home Assistant._http._tcp.local.',
     name: 'Home Assistant',
     service_type: '_http._tcp.local.',
-    sub_type: null,
+    sub_types: [],
     hostname: 'pi-web.local.',
     port: 8123,
     addresses: [{ ip: '192.168.1.10', interfaces: ['eth0'] }],
@@ -1155,7 +1155,7 @@ const PREVIEW_SERVICES: PreviewService[] = [
     id: 'API Server._http._tcp.local.',
     name: 'API Server',
     service_type: '_http._tcp.local.',
-    sub_type: null,
+    sub_types: [],
     hostname: 'dev-laptop.local.',
     port: 3000,
     addresses: [{ ip: '192.168.1.23', interfaces: ['wlp2s0'] }],
@@ -1166,7 +1166,7 @@ const PREVIEW_SERVICES: PreviewService[] = [
     id: 'MQTT Broker._mqtt._tcp.local.',
     name: 'MQTT Broker',
     service_type: '_mqtt._tcp.local.',
-    sub_type: null,
+    sub_types: [],
     hostname: 'nas.local.',
     port: 1883,
     addresses: [{ ip: '192.168.1.5', interfaces: ['eth0'] }],
@@ -1177,7 +1177,7 @@ const PREVIEW_SERVICES: PreviewService[] = [
     id: 'Living Room TV._airplay._tcp.local.',
     name: 'Living Room TV',
     service_type: '_airplay._tcp.local.',
-    sub_type: null,
+    sub_types: [],
     hostname: 'living-room-tv.local.',
     port: 7000,
     addresses: [{ ip: '192.168.1.42', interfaces: ['en0'] }],
@@ -1188,7 +1188,7 @@ const PREVIEW_SERVICES: PreviewService[] = [
     id: 'Front Door Cam._hap._tcp.local.',
     name: 'Front Door Cam',
     service_type: '_hap._tcp.local.',
-    sub_type: null,
+    sub_types: [],
     hostname: 'doorbell.local.',
     port: 51827,
     addresses: [{ ip: '192.168.1.44', interfaces: ['wlan0'] }],
@@ -1199,7 +1199,7 @@ const PREVIEW_SERVICES: PreviewService[] = [
     id: 'Raspberry Pi SSH._ssh._tcp.local.',
     name: 'Raspberry Pi SSH',
     service_type: '_ssh._tcp.local.',
-    sub_type: null,
+    sub_types: [],
     hostname: 'pi-web.local.',
     port: 22,
     addresses: [{ ip: '192.168.1.10', interfaces: ['eth0'] }],
@@ -1210,7 +1210,7 @@ const PREVIEW_SERVICES: PreviewService[] = [
     id: 'Laser Printer._printer._tcp.local.',
     name: 'Laser Printer',
     service_type: '_printer._tcp.local.',
-    sub_type: null,
+    sub_types: [],
     hostname: 'printer.local.',
     port: 631,
     addresses: [{ ip: '192.168.1.60', interfaces: ['eth0'] }],

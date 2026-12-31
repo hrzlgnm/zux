@@ -9,6 +9,7 @@ import {
   hasOfflineNodes,
   instanceName,
   keepAddress,
+  resolvedToDiscovered,
   urlHostname,
 } from './mdns'
 import type { GraphNode } from './types'
@@ -134,6 +135,28 @@ describe('deriveUrls', () => {
       'http://192.168.0.2:8080/',
       'http://printer.local:8080/',
     ])
+  })
+})
+
+describe('resolvedToDiscovered', () => {
+  it('carries over all live subtypes', () => {
+    const live_subtypes = ['_print._sub._ipp._tcp.local.', '_universal._sub._ipp._tcp.local.']
+    const discovered = resolvedToDiscovered(
+      {
+        instance_fullname: 'Printer._ipp._tcp.local.',
+        service_type: '_ipp._tcp.local.',
+        hostname: 'printer.local.',
+        port: 631,
+        addresses: [],
+        subtype: null,
+        live_subtypes,
+        txt: [],
+        updated_at_micros: '0',
+        dead: false,
+      },
+      false,
+    )
+    expect(discovered.sub_types).toEqual(live_subtypes)
   })
 })
 
