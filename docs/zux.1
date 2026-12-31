@@ -46,6 +46,7 @@ macOS: ~/Library/Logs/com.github.hrzlgnm.zux
 Windows: %LOCALAPPDATA%\\com.github.hrzlgnm.zux\\logs
 .fi
 The log file will be named zux.log and will contain log messages with a log level of at least the level specified by the log-level option.
+When the log file reaches 2 MiB, it is renamed to include the date and a new one is started. The three most recent older files are kept.
 .SH ENVIRONMENT
 .TP
 .B WEBKIT2GTK_NVIDIA_QUIRK_VERBOSE

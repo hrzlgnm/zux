@@ -7,6 +7,8 @@ use serde::Serialize;
 use clap::Parser;
 use log::LevelFilter;
 use tauri::State;
+#[cfg(desktop)]
+use tauri_plugin_log::RotationStrategy;
 use tauri_plugin_log::{Target, TargetKind};
 
 #[cfg(desktop)]
@@ -171,6 +173,16 @@ fn create_main_window(
     Ok(window)
 }
 
+/// The size at which a new log file is started. Together with the older files
+/// that is about eight MiB, enough debug output to cover a reported problem
+/// without filling the disk.
+#[cfg(desktop)]
+const MAX_LOG_FILE_BYTES: u128 = 2 * 1024 * 1024;
+
+/// How many older log files are kept next to the current one.
+#[cfg(desktop)]
+const KEPT_LOG_FILES: usize = 3;
+
 #[cfg(desktop)]
 pub fn run() {
     let cli = Cli::parse();
@@ -192,6 +204,8 @@ pub fn run() {
 
     let mut log_builder = tauri_plugin_log::Builder::new()
         .level(level)
+        .max_file_size(MAX_LOG_FILE_BYTES)
+        .rotation_strategy(RotationStrategy::KeepSome(KEPT_LOG_FILES))
         .clear_targets()
         .target(Target::new(TargetKind::Stdout))
         .target(Target::new(TargetKind::Webview));
