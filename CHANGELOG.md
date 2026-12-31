@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.26.0](https://github.com/hrzlgnm/zux/compare/v1.25.5...v1.26.0) (2026-12-31)
+
+
+### Features
+
+* rotate log files at 2 MiB and keep three older ones ([#835](https://github.com/hrzlgnm/zux/issues/835)) ([776221f](https://github.com/hrzlgnm/zux/commit/776221f4f9752805ee380d4637c27757103c7dcb))
+
+
+### Dependencies
+
+* lock file maintenance ([#833](https://github.com/hrzlgnm/zux/issues/833)) ([c81e4e5](https://github.com/hrzlgnm/zux/commit/c81e4e591f93d9b1109484d37d5a05d4cfca9d40))
+* lock file maintenance ([#836](https://github.com/hrzlgnm/zux/issues/836)) ([603485f](https://github.com/hrzlgnm/zux/commit/603485fb81ef08fa2f231d4b69c189b3c9470915))
+* update rust crate serde_json to v1.0.158 ([#832](https://github.com/hrzlgnm/zux/issues/832)) ([a9142d5](https://github.com/hrzlgnm/zux/commit/a9142d5cdf47881c1d992ed1494e5d6746477fa3))
+* update taiki-e/install-action action to v2.91.13 ([#830](https://github.com/hrzlgnm/zux/issues/830)) ([51e1982](https://github.com/hrzlgnm/zux/commit/51e1982da7c2721523344fe666e24cdf36b77279))
+* update taiki-e/install-action action to v2.91.14 ([#834](https://github.com/hrzlgnm/zux/issues/834)) ([3d4ec55](https://github.com/hrzlgnm/zux/commit/3d4ec551804c74f6b136737ee0cf59e573a431c5))
+
 ## [1.25.5](https://github.com/hrzlgnm/zux/compare/v1.25.4...v1.25.5) (2026-12-29)
 
 
