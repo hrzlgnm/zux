@@ -468,7 +468,8 @@ export function clearGraph() {
 // `all` enumerates every type via browseTypes; `phones` skips enumeration
 // and browses only the types phones advertise for nearby sharing and
 // wireless development. Frontend-only: no CLI flag (mobile has no CLI).
-// `_FC9F5ED42C8A` is the hashed Quick Share / Nearby Share type.
+// `_FC9F5ED42C8A` is the hashed Quick Share / Nearby Share type. It keeps the
+// case devices announce it with, as the daemon matches browsed types exactly.
 export const PHONE_SERVICE_TYPES: string[] = [
   '_companion-link._tcp.local.',
   '_apple-mobdev2._tcp.local.',
@@ -478,7 +479,12 @@ export const PHONE_SERVICE_TYPES: string[] = [
   '_FC9F5ED42C8A._tcp.local.',
 ]
 
-const PHONE_SERVICE_TYPE_SET = new Set(PHONE_SERVICE_TYPES)
+const PHONE_SERVICE_TYPE_SET = new Set(PHONE_SERVICE_TYPES.map((type) => type.toLowerCase()))
+
+// Found types arrive in the announced case, resolved ones in lowercase.
+function isPhoneServiceType(serviceType: string): boolean {
+  return PHONE_SERVICE_TYPE_SET.has(serviceType.toLowerCase())
+}
 
 export const discoveryMode = writable<DiscoveryMode>('all')
 
@@ -968,15 +974,14 @@ export function setupEventListeners(): Promise<UnlistenFn> {
     }
     const unlistenType = await onServiceTypeFound(({ service_type }) => {
       if (service_type.includes('._sub.')) return
-      if (get(discoveryMode) === 'phones' && !PHONE_SERVICE_TYPE_SET.has(service_type)) return
+      if (get(discoveryMode) === 'phones' && !isPhoneServiceType(service_type)) return
       if (get(serviceTypes).has(service_type)) return
       if (pendingBrowseTypes.has(service_type)) return
       enqueueServiceType(service_type)
       enqueueEvent({ type: 'service-type-added', data: { service_type } })
     })
     const unlistenResolved = await onServiceResolved(({ service }) => {
-      if (get(discoveryMode) === 'phones' && !PHONE_SERVICE_TYPE_SET.has(service.service_type))
-        return
+      if (get(discoveryMode) === 'phones' && !isPhoneServiceType(service.service_type)) return
       const discovered = resolvedToDiscovered(service, linkLocal)
       const prev = seenInstances.get(discovered.id)
       if (prev && JSON.stringify(prev) === JSON.stringify(discovered)) return
