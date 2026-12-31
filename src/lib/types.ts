@@ -10,7 +10,7 @@ export interface ServiceDiscovered {
   id: string
   name: string
   service_type: string
-  sub_type?: string | null
+  sub_types: string[]
   hostname: string
   port: number
   addresses: AddressInfo[]
@@ -33,7 +33,7 @@ export interface GraphNode {
   color?: string | { background: string; border: string }
   font?: { color: string }
   serviceType?: string
-  subType?: string
+  subTypes?: string[]
   hostname?: string
   port?: number
   addresses?: AddressInfo[]

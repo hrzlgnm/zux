@@ -41,7 +41,7 @@ services from a terminal, take a look at
 - **Live statistics** showing the number of types, instances, hosts, addresses and links
 - **Offline detection**: instances and their hosts grey out when a service stops being
   advertised and come back online once it is seen again
-- **Detail panel** for any node showing the service type, subtype, hostname, port,
+- **Detail panel** for any node showing the service type, subtypes, hostname, port,
   addresses with their interfaces, TXT records and clickable URLs for HTTP(S) services
 - **Filtering** of nodes by query, and toggling of whole groups via the legend
 - **Physics controls** to tune the layout live
