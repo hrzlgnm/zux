@@ -57,6 +57,12 @@ describe('instanceName', () => {
   it('returns empty for a non-matching type', () => {
     expect(instanceName('My Printer._http._tcp.local.', '_ssh._tcp.local.')).toBe('')
   })
+
+  it('ignores the case of the type', () => {
+    expect(instanceName('Pixel 9.1._FC9F5ED42C8A._tcp.local.', '_fc9f5ed42c8a._tcp.local.')).toBe(
+      'Pixel 9.1',
+    )
+  })
 })
 
 describe('keepAddress', () => {
