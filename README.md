@@ -120,6 +120,9 @@ If enabled, a log file will be created in a platform-specific location:
 The log file will be named `zux.log` and will contain log messages with a log level of
 at least the level specified by the `log-level` option.
 
+When the log file reaches 2 MiB, it is renamed to include the date and a new one is
+started. The three most recent older files are kept.
+
 ### disable-dmabuf-renderer
 
 Disable the dmabuf renderer. Useful when having rendering issues (Linux only).
