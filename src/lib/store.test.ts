@@ -106,9 +106,9 @@ describe('mdns event batching', () => {
 
   it('shows one type node when a type is announced in mixed case', () => {
     const announced = '_FC9F5ED42C8A._tcp.local.'
-    const service_type = announced.toLowerCase()
+    const resolvedType = announced.toLowerCase()
     enqueueMdnsEvent({ type: 'service-type-added', data: { service_type: announced } })
-    enqueueMdnsEvent({ type: 'service-added', data: discovered({ service_type }) })
+    enqueueMdnsEvent({ type: 'service-added', data: discovered({ service_type: resolvedType }) })
     vi.advanceTimersByTime(50)
     const types = [...get(graphNodes).values()].filter((n) => n.group === 'service-type')
     expect(types.map((n) => n.label)).toEqual(['_FC9F5ED42C8A._tcp'])
