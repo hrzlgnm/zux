@@ -520,6 +520,19 @@ async function loadStore() {
   return { store, api }
 }
 
+// A store in `mode` whose service listeners are registered.
+async function loadListeningStore(mode: 'all' | 'phones') {
+  const loaded = await loadStore()
+  const { store, api } = loaded
+  store.discoveryMode.set(mode)
+  const unlisten = vi.fn()
+  api.onServiceTypeFound.mockResolvedValue(unlisten)
+  api.onServiceResolved.mockResolvedValue(unlisten)
+  api.onServiceRemoved.mockResolvedValue(unlisten)
+  await store.setupEventListeners()
+  return loaded
+}
+
 describe('stats', () => {
   it('counts nodes by group and all edges', async () => {
     vi.useFakeTimers()
@@ -662,13 +675,7 @@ describe('service type events', () => {
   async function browsedAfter(mode: 'all' | 'phones', found: string[]) {
     vi.useFakeTimers()
     try {
-      const { store, api } = await loadStore()
-      store.discoveryMode.set(mode)
-      const unlisten = vi.fn()
-      api.onServiceTypeFound.mockResolvedValue(unlisten)
-      api.onServiceResolved.mockResolvedValue(unlisten)
-      api.onServiceRemoved.mockResolvedValue(unlisten)
-      await store.setupEventListeners()
+      const { api } = await loadListeningStore(mode)
       const notify = api.onServiceTypeFound.mock.lastCall![0]
       for (const service_type of found) {
         notify({ service_type })
@@ -704,13 +711,7 @@ describe('resolved service events', () => {
   async function resolvedIn(mode: 'all' | 'phones', types: string[]) {
     vi.useFakeTimers()
     try {
-      const { store, api } = await loadStore()
-      store.discoveryMode.set(mode)
-      const unlisten = vi.fn()
-      api.onServiceTypeFound.mockResolvedValue(unlisten)
-      api.onServiceResolved.mockResolvedValue(unlisten)
-      api.onServiceRemoved.mockResolvedValue(unlisten)
-      await store.setupEventListeners()
+      const { store, api } = await loadListeningStore(mode)
       const notify = api.onServiceResolved.mock.lastCall![0]
       for (const service_type of types) {
         notify({
