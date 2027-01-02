@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.27.1](https://github.com/hrzlgnm/zux/compare/v1.27.0...v1.27.1) (2027-01-02)
+
+
+### Dependencies
+
+* update dependency svelte to v5.63.1 ([#851](https://github.com/hrzlgnm/zux/issues/851)) ([752a4e0](https://github.com/hrzlgnm/zux/commit/752a4e05774cc5995f0ee8af49e2d7d9b30ebdfa))
+* update dependency svelte to v5.64.0 ([#852](https://github.com/hrzlgnm/zux/issues/852)) ([9292256](https://github.com/hrzlgnm/zux/commit/9292256f7a75ba8409e06b77f2191546601db19a))
+* update dependency typescript-eslint to v8.78.0 ([#847](https://github.com/hrzlgnm/zux/issues/847)) ([8fe5a9d](https://github.com/hrzlgnm/zux/commit/8fe5a9d52753e8808d9276a38d67a110a762215c))
+* update dependency typescript-eslint to v8.79.0 ([#849](https://github.com/hrzlgnm/zux/issues/849)) ([552b284](https://github.com/hrzlgnm/zux/commit/552b28472fdeee107a52104bd3bfa61f09e2843c))
+* update taiki-e/install-action action to v2.91.15 ([#846](https://github.com/hrzlgnm/zux/issues/846)) ([f791ffc](https://github.com/hrzlgnm/zux/commit/f791ffc8c1fce66826710bb4a2a81fd6426a23c1))
+* update taiki-e/install-action action to v2.91.16 ([#850](https://github.com/hrzlgnm/zux/issues/850)) ([165caee](https://github.com/hrzlgnm/zux/commit/165caee70fb0cf340460d9d0622dce6710d151a8))
+
 ## [1.27.0](https://github.com/hrzlgnm/zux/compare/v1.26.0...v1.27.0) (2026-12-31)
 
 
